@@ -51,6 +51,15 @@ export function LinkedInIcon() {
   );
 }
 
+export function BadgeCheckIcon() {
+  return (
+    <svg {...line}>
+      <path d="M12 3l2.2 1.6 2.7-.1.9 2.6 2.2 1.6-.8 2.6.8 2.6-2.2 1.6-.9 2.6-2.7-.1L12 21l-2.2-1.6-2.7.1-.9-2.6L4 15.3l.8-2.6L4 10.1l2.2-1.6.9-2.6 2.7.1z" />
+      <path d="M8.5 12l2.4 2.4 4.6-4.8" />
+    </svg>
+  );
+}
+
 export function PlayIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>

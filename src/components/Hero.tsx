@@ -2,7 +2,7 @@ import { REGISTER_URL, event, venue } from "@/content/event";
 import { Countdown } from "./Countdown";
 import { EarlyBird } from "./EarlyBird";
 import { ExternalLink } from "./ExternalLink";
-import { ArrowUpRightIcon, CalendarIcon, ClockIcon, PinIcon, PlayIcon } from "./Icons";
+import { ArrowUpRightIcon, BadgeCheckIcon, CalendarIcon, ClockIcon, PinIcon, PlayIcon } from "./Icons";
 
 export function Hero() {
   return (
@@ -31,11 +31,17 @@ export function Hero() {
               {venue.name}
             </li>
           </ul>
+          <p className="hrd">
+            <BadgeCheckIcon />
+            <span>
+              <strong>{event.hrd.title}</strong> · {event.hrd.text}
+            </span>
+          </p>
 
           <Countdown />
 
           <div className="ctas">
-            <ExternalLink className="btn btn-primary" href={REGISTER_URL}>
+            <ExternalLink className="btn btn-gold" href={REGISTER_URL}>
               Register on {event.organiser}
               <ArrowUpRightIcon />
             </ExternalLink>

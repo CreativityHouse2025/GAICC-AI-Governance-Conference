@@ -30,9 +30,6 @@ function Portrait({ speaker, sizes }: { speaker: Speaker; sizes: string }) {
 }
 
 export function Speakers() {
-  const featured = speakers.filter((s) => s.ours);
-  const others = speakers.filter((s) => !s.ours);
-
   return (
     <section className="alt" id="speakers" aria-labelledby="speakers-title">
       <div className="wrap">
@@ -41,23 +38,8 @@ export function Speakers() {
           panel.
         </SectionHead>
 
-        {featured.map((s) => (
-          <article key={s.name} className="spk-feature reveal">
-            <Portrait speaker={s} sizes="(max-width: 640px) 100vw, 280px" />
-            <div className="spk-feature-body">
-              <span className="ours-badge">Creativity House</span>
-              <p className="sess">{s.session}</p>
-              <h3>{s.name}</h3>
-              <p className="role">
-                {s.role}, {s.org}
-              </p>
-              <LinkedIn speaker={s} />
-            </div>
-          </article>
-        ))}
-
         <ul className="spk-grid">
-          {others.map((s) => (
+          {speakers.map((s) => (
             <li key={s.name} className="spk reveal">
               <Portrait speaker={s} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 260px" />
               <div className="spk-body">

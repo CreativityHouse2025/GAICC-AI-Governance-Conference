@@ -1,5 +1,6 @@
 import { venue } from "@/content/event";
 import { ExternalLink } from "./ExternalLink";
+import { VenueGallery } from "./VenueGallery";
 
 export function Venue() {
   return (
@@ -29,6 +30,16 @@ export function Venue() {
             </div>
           ))}
         </div>
+        <VenueGallery photos={venue.photos} label={`Photos of ${venue.name}`} />
+        <figure className="venue-map">
+          <iframe
+            src={venue.mapEmbedUrl}
+            title={`Map showing ${venue.name}`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </figure>
       </div>
     </section>
   );

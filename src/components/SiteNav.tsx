@@ -62,9 +62,9 @@ export function SiteNav() {
           <span className="ch-card">
             <Image
               className="ch"
-              src="/images/creativity-house-logo-horizontal.png"
+              src="/images/creativity-house-lockup-on-dark.png"
               alt=""
-              width={825}
+              width={474}
               height={195}
               sizes="140px"
               preload
@@ -99,12 +99,12 @@ export function SiteNav() {
               </li>
             ))}
           </ul>
-          <ExternalLink className="btn btn-primary nav-cta-mobile" href={REGISTER_URL} srHint={`on ${event.organiser}`}>
+          <ExternalLink className="btn btn-gold nav-cta-mobile" href={REGISTER_URL} srHint={`on ${event.organiser}`}>
             Register
           </ExternalLink>
         </nav>
 
-        <ExternalLink className="btn btn-primary nav-cta" href={REGISTER_URL} srHint={`on ${event.organiser}`}>
+        <ExternalLink className="btn btn-gold nav-cta" href={REGISTER_URL} srHint={`on ${event.organiser}`}>
           Register
         </ExternalLink>
         <button

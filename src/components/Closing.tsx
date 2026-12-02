@@ -13,7 +13,7 @@ export function Closing() {
         <EarlyBird />
         <p>Registration is handled by {event.organiser}.</p>
         <div className="ctas">
-          <ExternalLink className="btn btn-primary" href={REGISTER_URL} srHint={`on ${event.organiser}`}>
+          <ExternalLink className="btn btn-gold" href={REGISTER_URL} srHint={`on ${event.organiser}`}>
             Reserve your place
           </ExternalLink>
         </div>
@@ -22,9 +22,9 @@ export function Closing() {
         <div className="wrap foot">
           <div className="ch-card foot-logo">
             <Image
-              src="/images/creativity-house-logo-horizontal.png"
+              src="/images/creativity-house-lockup-on-dark.png"
               alt="Creativity House"
-              width={825}
+              width={474}
               height={195}
               sizes="150px"
             />

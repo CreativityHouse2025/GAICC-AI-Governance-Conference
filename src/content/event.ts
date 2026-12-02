@@ -25,6 +25,11 @@ export const event = {
     expiresAt: "2026-12-25T00:00:00+08:00",
     note: "HRD Corp claimable",
   },
+  /** Shown under the date, time and place in the hero. */
+  hrd: {
+    title: "HRD Corp claimable",
+    text: "Employers registered with HRD Corp can claim the registration fee.",
+  },
 } as const;
 
 export const venue = {
@@ -37,6 +42,19 @@ export const venue = {
   description:
     "A restored 1932 heritage landmark opposite KL's old railway station. Buffet lunch plus morning and afternoon tea are included in the day.",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=The+Majestic+Hotel+Kuala+Lumpur",
+  /** Google Maps embed (no API key needed); shows the hotel with a pin. */
+  mapEmbedUrl: "https://www.google.com/maps?q=The+Majestic+Hotel+Kuala+Lumpur,+5+Jalan+Sultan+Hishamuddin&z=16&output=embed",
+  /** Venue photos for the gallery; the first one shows large. */
+  photos: [
+    { src: "/images/venue/ballroom.jpg", caption: "Grand ballroom", alt: "Ballroom set with round tables, gold chairs and crystal chandeliers" },
+    { src: "/images/venue/lobby.webp", caption: "Hotel lobby", alt: "Circular marble lobby under a domed chandelier" },
+    { src: "/images/venue/orchid-conservatory.webp", caption: "Orchid Conservatory", alt: "Glasshouse dining room lined with orchids and hanging lanterns" },
+    { src: "/images/venue/lobby-evening.webp", caption: "Lobby in the evening", alt: "Lobby atrium lit in blue and gold with Union Jack banners" },
+    { src: "/images/venue/railway-station-view.webp", caption: "Opposite the old KL railway station", alt: "View over Kuala Lumpur's historic railway station and the city skyline" },
+    { src: "/images/venue/ballroom-conference.jpg", caption: "Ballroom in conference layout", alt: "Ballroom with banquet tables facing a stage and large screen" },
+    { src: "/images/venue/terrace.jpg", caption: "Rooftop terrace", alt: "Evening rooftop pavilion with cocktail tables and a city view" },
+    { src: "/images/venue/pool.jpg", caption: "Pool & spa", alt: "Colonial-style spa building beside a pool at dusk" },
+  ],
   gettingThere: [
     { label: "From KLIA", text: "About 58 km, roughly an hour by car. The hotel offers airport transfers on request." },
     { label: "KL Sentral", text: "Minutes away, with a hotel shuttle to the station." },
@@ -99,7 +117,6 @@ export type Speaker = {
 };
 
 export const speakers: Speaker[] = [
-  { name: "Talaat Alawadhi", initials: "TA", session: "Panel · 11:00", role: "Founder & CEO", org: "Creativity House", ours: true, photo: "/images/speakers/talaat-alawadhi.png", photoRound: true, linkedin: "https://www.linkedin.com/in/talaat-alawadhi-%D8%B7%D9%84%D8%B9%D8%AA-%D8%A7%D9%84%D8%B9%D9%88%D8%A7%D8%B6%D9%8A/" },
   { name: "Dr. Latha Karthigaa Murugesan", initials: "LM", session: "Keynote 01 · 09:30", role: "Director & Head of AI Governance", org: "Global AI Certification Council (GAICC)", photo: "/images/speakers/latha-karthigaa.png", linkedin: "https://www.linkedin.com/in/lathakarthigaa/" },
   { name: "Sam Majid", initials: "SM", session: "Keynote 02 · 10:00", role: "Former CEO", org: "National AI Office, Malaysia", photo: "/images/speakers/sam-majid.jpg", linkedin: "https://www.linkedin.com/in/sammajid/" },
   { name: "Darmain Segaran", initials: "DS", session: "Keynote 03 · 12:00", role: "Policy Manager", org: "National AI Office Malaysia (NAIO)", photo: "/images/speakers/darmain-segaran.jpg", linkedin: "https://www.linkedin.com/in/darmain-segaran/" },
@@ -107,6 +124,7 @@ export const speakers: Speaker[] = [
   { name: "Dr. Selvakumar Manickam", initials: "SM", session: "Keynote 06 · 15:00 (provisional)", role: "Director, CYRES", org: "Universiti Sains Malaysia", photo: "/images/speakers/selvakumar-manickam.png", linkedin: "https://www.linkedin.com/in/selvakumarmanickam/" },
   { name: "Ts. Dr. Tay Hui Chong", initials: "TC", session: "Speaker session · 15:30", role: "AI Risk Advisory", org: "Malaysia CIO Network (MCION)", photo: "/images/speakers/tay-hui-chong.jpg", linkedin: "https://www.linkedin.com/in/ts-dr-tay-hui-chong-risk-leader-ai-crisc-cbcp-fmva-esg-a6abbb94/" },
   { name: "Priya Pubalan", initials: "PP", session: "Workshop · 16:00", role: "Workshop Facilitator", org: "Govern365.ai workshop", photo: "/images/speakers/priya-pubalan.png", linkedin: "https://www.linkedin.com/in/priya-pubalan/" },
+  { name: "Talaat Alawadhi", initials: "TA", session: "Panel · 11:00", role: "Founder & CEO", org: "Creativity House", ours: true, photo: "/images/speakers/talaat-alawadhi.jpg", linkedin: "https://www.linkedin.com/in/talaat-alawadhi-%D8%B7%D9%84%D8%B9%D8%AA-%D8%A7%D9%84%D8%B9%D9%88%D8%A7%D8%B6%D9%8A/" },
   { name: "Dato Dr Amirudin Abdul Wahab", initials: "AW", session: "Panel · 11:00", role: "Former CEO", org: "CyberSecurity Malaysia", photo: "/images/speakers/amirudin-abdul-wahab.png", linkedin: "https://www.linkedin.com/in/dato-dr-amirudin-abdul-wahab-9270ba127/" },
   { name: "William Song", initials: "WS", session: "Panel · 11:00", role: "CEO & CISO", org: "Defendian Global Sdn Bhd", photo: "/images/speakers/william-song.png", linkedin: "https://www.linkedin.com/in/william-song-21b16142/" },
   { name: "Adj. Prof. Murugason R. Thangaratnam", initials: "MT", session: "Panel · 11:00", role: "Cyber Defence & Intelligence Lead", org: "Equanimity Group · UNIMY", photo: "/images/speakers/murugason-thangaratnam.png", linkedin: "https://www.linkedin.com/in/adj-professor-murugason-r-thangaratnam-a355b834/" },
@@ -121,17 +139,24 @@ export const audience = [
   { title: "Digital transformation leaders", text: "Building governance into the decisions and workflows that matter." },
 ] as const;
 
-/** Leave empty to show the yellow placeholder note in the About section. */
-export const ABOUT_TEXT = "";
+/** About Creativity House. Leave empty to show the yellow placeholder note. */
+export const ABOUT_TEXT =
+  "Creativity House is an accredited corporate training provider specializing in project management, turning PMBOK® methods into practical, interactive learning that drives career growth and business performance. As an official PMI® Authorized Training Partner (ATP), we deliver PMI-approved PMP® exam preparation led by PMI-authorized instructors.";
 
 /** Set href to a real URL to show a link; links with an empty href are hidden. */
 export const footerLinks = [
-  { label: "Website", href: "" },
+  { label: "Website", href: "https://www.creativity-house.com/en" },
   { label: "LinkedIn", href: "" },
   { label: "Contact", href: "" },
 ] as const;
 
 /** Official GAICC event logo (white, transparent), from hub.gaicc.org. */
+/** About GAICC, from gaicc.org/about-us. */
+export const GAICC_ABOUT =
+  "The Global AI Certification Council (GAICC) is an ISO-authorised body focused on AI governance, compliance and certification. It certifies professionals, organisations and AI systems under ISO/IEC 42001:2023, helping them design, audit and certify ethical AI.";
+export const GAICC_URL = "https://gaicc.org";
+export const CH_URL = "https://www.creativity-house.com/en";
+
 export const PARTNER_LOGO = {
   src: "/images/gaicc-ai-governance-summit-2027.webp",
   width: 460,
