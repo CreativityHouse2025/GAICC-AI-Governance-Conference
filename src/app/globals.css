@@ -405,3 +405,52 @@ footer { padding: 40px 0 48px; border-top: 1px solid rgba(255, 255, 255, 0.12); 
   .spk-li svg { width: 20px; height: 20px; }
   .spk .spk-li { top: 10px; right: 10px; }
 }
+
+/* Course discount: offer band and popup */
+.offer { padding-top: 0; }
+.offer-card { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 48px; border-radius: 20px; background: radial-gradient(480px 260px at 100% 0%, rgba(227, 194, 122, 0.18), transparent 70%), var(--plum-deep); box-shadow: var(--shadow); }
+.offer-card .label, .offer-pop .label { color: var(--accent); }
+.offer-card h2 { margin-top: 10px; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; }
+.offer-copy > p:last-child { margin-top: 12px; color: var(--on-dark-2); }
+.offer-row { display: flex; gap: 10px; }
+.offer-form input { flex: 1; min-width: 0; min-height: 48px; padding: 0 16px; border: 1.5px solid transparent; border-radius: var(--r-sm); background: #fff; color: var(--ink); font: 400 16px/1 var(--f-body); }
+.offer-form input::placeholder { color: #8a7f89; }
+.offer-form input[aria-invalid] { border-color: #f2a3a3; }
+.offer-form .btn { flex: none; border: 0; cursor: pointer; }
+.offer-form .btn:disabled { opacity: 0.7; cursor: progress; }
+.offer-note, .offer-error { margin-top: 10px; font-size: 13px; line-height: 19px; color: var(--on-dark-2); }
+.offer-error { color: #ffc4c4; font-weight: 500; }
+.offer-done { padding: 18px 20px; border: 1px solid rgba(227, 194, 122, 0.4); border-radius: var(--r-md); background: rgba(227, 194, 122, 0.08); }
+.offer-done-title { font: 600 18px/24px var(--f-head); color: var(--accent); }
+.offer-done p + p { margin-top: 4px; color: var(--on-dark-2); }
+
+.offer-pop { width: min(480px, calc(100% - 32px)); max-height: calc(100% - 32px); margin: auto; padding: 0; border: 1px solid rgba(227, 194, 122, 0.3); border-radius: 20px; background: radial-gradient(360px 200px at 100% 0%, rgba(227, 194, 122, 0.2), transparent 70%), var(--plum-deep); color: var(--on-dark); box-shadow: 0 30px 80px rgba(20, 8, 17, 0.5); }
+.offer-pop::backdrop { background: rgba(20, 8, 17, 0.6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.offer-pop-body { position: relative; padding: 40px 36px 32px; }
+.offer-pop h2 { margin-top: 10px; padding-right: 24px; font-size: clamp(24px, 3vw, 30px); line-height: 1.2; }
+.offer-pop-body > p:not(.label) { margin: 10px 0 22px; color: var(--on-dark-2); }
+.offer-pop .offer-row { flex-direction: column; }
+.offer-continue { width: 100%; border: 0; cursor: pointer; }
+.offer-x { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: #fff; cursor: pointer; transition: background 0.2s ease; }
+.offer-x:hover { background: rgba(255, 255, 255, 0.16); }
+.offer-x svg { width: 18px; height: 18px; }
+@media (prefers-reduced-motion: no-preference) {
+  .offer-pop[open] { animation: offer-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .offer-pop[open]::backdrop { animation: offer-fade 0.35s ease; }
+}
+@keyframes offer-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@keyframes offer-fade { from { opacity: 0; } }
+
+@media (max-width: 900px) {
+  .offer-card { grid-template-columns: 1fr; gap: 24px; padding: 32px; }
+}
+@media (max-width: 640px) {
+  .offer-card { padding: 24px; border-radius: 16px; }
+  .offer-row { flex-direction: column; }
+  /* Phones: a card above the register bar instead of a full-screen modal. */
+  .offer-pop { position: fixed; inset: auto 12px calc(84px + env(safe-area-inset-bottom)) 12px; z-index: 60; width: auto; margin: 0; border-radius: 18px; }
+  .offer-pop-body { padding: 24px 20px 20px; }
+  .offer-pop h2 { font-size: 22px; padding-right: 36px; }
+  .offer-pop-body > p:not(.label) { margin: 8px 0 16px; font-size: 15px; line-height: 23px; }
+  .offer-x { top: 10px; right: 10px; }
+}
