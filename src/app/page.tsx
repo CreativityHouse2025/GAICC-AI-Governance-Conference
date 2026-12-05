@@ -3,6 +3,7 @@ import { Audience } from "@/components/Audience";
 import { Closing } from "@/components/Closing";
 import { Conference } from "@/components/Conference";
 import { Hero } from "@/components/Hero";
+import { MobileRegisterBar } from "@/components/MobileRegisterBar";
 import { Programme } from "@/components/Programme";
 import { SiteNav } from "@/components/SiteNav";
 import { Speakers } from "@/components/Speakers";
@@ -60,6 +61,7 @@ export default function Home() {
         <About />
       </main>
       <Closing />
+      <MobileRegisterBar />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd).replace(/</g, "\\u003c") }}

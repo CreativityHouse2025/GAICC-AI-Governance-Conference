@@ -63,8 +63,15 @@ export const venue = {
   ],
 } as const;
 
-/** YouTube, Vimeo or direct .mp4 link. Leave empty to show the "coming soon" placeholder. */
-export const VIDEO_URL = "";
+/**
+ * The video section. A file under /public (e.g. "/videos/creativity-house.mp4") plays
+ * by itself, muted, when it scrolls into view; a YouTube or Vimeo link shows that
+ * site's player instead. Leave empty to show the "coming soon" placeholder.
+ * To swap the video, replace the files in public/videos (keep the names).
+ */
+export const VIDEO_URL = "/videos/creativity-house.mp4";
+/** Still image shown before the video loads; only used for a file under /public. */
+export const VIDEO_POSTER = "/videos/creativity-house-poster.jpg";
 
 export const pillars = [
   { label: "01 · Why", title: "Understand the stakes", text: "Readiness, trust and accountability when AI shapes decisions." },

@@ -1,4 +1,5 @@
-import { VIDEO_URL } from "@/content/event";
+import { VIDEO_POSTER, VIDEO_URL } from "@/content/event";
+import { AutoVideo } from "./AutoVideo";
 import { PlayIcon } from "./Icons";
 import { SectionHead } from "./SectionHead";
 
@@ -23,7 +24,7 @@ function Player({ src }: { src: string }) {
       />
     );
   }
-  return <video src={src} controls preload="metadata" />;
+  return <AutoVideo src={src} poster={VIDEO_POSTER || undefined} title="Conference video" />;
 }
 
 export function VideoSection() {

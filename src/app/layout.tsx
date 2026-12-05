@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Lexend_Exa, Outfit } from "next/font/google";
+import { Inter, Lexend_Exa, Montserrat, Outfit } from "next/font/google";
 import { event, venue } from "@/content/event";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -14,6 +14,13 @@ const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
+});
+
+/** Heavy display face for the hero title only. */
+const montserrat = Montserrat({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["900"],
 });
 
 /** Wide geometric face that echoes the Creativity House wordmark; used only for the brand name. */
@@ -48,7 +55,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${outfit.variable} ${lexendExa.variable}`}>
+    <html lang="en" className={`${inter.variable} ${outfit.variable} ${lexendExa.variable} ${montserrat.variable}`}>
       <body>{children}</body>
     </html>
   );
