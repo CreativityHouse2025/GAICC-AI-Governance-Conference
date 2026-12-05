@@ -7,7 +7,7 @@ import { ExternalLink } from "./ExternalLink";
 export function Closing() {
   const links = footerLinks.filter((l) => l.href);
   return (
-    <div className="dark">
+    <div className="dark" id="closing">
       <div className="wrap final">
         <h2>See you on {event.dateShort}</h2>
         <EarlyBird />
@@ -42,6 +42,13 @@ export function Closing() {
               ))}
             </nav>
           ) : null}
+          <p className="credit">
+            Hero photo: Petronas Towers by Vyacheslav Argenberg,{" "}
+            <a href="https://commons.wikimedia.org/wiki/File:Kuala_Lumpur,_Malaysia,_Petronas_Towers_at_night_2.jpg" target="_blank" rel="noopener noreferrer">
+              Wikimedia Commons
+            </a>
+            , <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.
+          </p>
         </div>
       </footer>
     </div>

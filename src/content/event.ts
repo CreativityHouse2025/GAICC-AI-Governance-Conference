@@ -63,8 +63,15 @@ export const venue = {
   ],
 } as const;
 
-/** YouTube, Vimeo or direct .mp4 link. Leave empty to show the "coming soon" placeholder. */
-export const VIDEO_URL = "";
+/**
+ * The video section. A file under /public (e.g. "/videos/creativity-house.mp4") plays
+ * by itself, muted, when it scrolls into view; a YouTube or Vimeo link shows that
+ * site's player instead. Leave empty to show the "coming soon" placeholder.
+ * To swap the video, replace the files in public/videos (keep the names).
+ */
+export const VIDEO_URL = "/videos/creativity-house.mp4";
+/** Still image shown before the video loads; only used for a file under /public. */
+export const VIDEO_POSTER = "/videos/creativity-house-poster.jpg";
 
 export const pillars = [
   { label: "01 · Why", title: "Understand the stakes", text: "Readiness, trust and accountability when AI shapes decisions." },
@@ -163,3 +170,17 @@ export const PARTNER_LOGO = {
   height: 144,
   alt: "GAICC AI Governance Summit Malaysia 2027",
 };
+
+/**
+ * Email sign-up for the course discount: shown in the delayed popup and in the
+ * offer section near the end of the page. Edit the wording here.
+ */
+export const courseOffer = {
+  label: "Exclusive offer",
+  title: "20% off the AI Governance course",
+  text: "Leave your email and we'll send your 20% discount code straight to your inbox.",
+  button: "Get my 20% code",
+  privacy: "We'll only email you about the course. Unsubscribe any time.",
+  doneTitle: "Check your inbox",
+  doneText: "Your 20% discount code is on its way.",
+} as const;
