@@ -14,7 +14,7 @@ type Props = {
 
 const GENERIC_ERROR = "Something went wrong. Please try again.";
 
-/** Email field + button for the course discount. Shows a thank-you once sent. */
+/** Name and email fields + button for the course discount. Shows a thank-you once sent. */
 export function CourseOfferForm({ source, onDone, autoFocus }: Props) {
   const id = useId();
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
@@ -22,14 +22,16 @@ export function CourseOfferForm({ source, onDone, autoFocus }: Props) {
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const email = String(new FormData(e.currentTarget).get("email") ?? "").trim();
+    const form = new FormData(e.currentTarget);
+    const name = String(form.get("name") ?? "").trim();
+    const email = String(form.get("email") ?? "").trim();
     setStatus("sending");
     setError("");
     try {
       const res = await fetch("/api/course-offer", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, source }),
+        body: JSON.stringify({ name, email, source }),
       });
       const data: { ok?: boolean; error?: string } = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
@@ -58,6 +60,20 @@ export function CourseOfferForm({ source, onDone, autoFocus }: Props) {
   return (
     <form className="offer-form" onSubmit={submit}>
       <div className="offer-row">
+        <label htmlFor={`${id}-name`} className="sr-only">
+          Your name
+        </label>
+        <input
+          id={`${id}-name`}
+          type="text"
+          name="name"
+          required
+          maxLength={100}
+          autoComplete="name"
+          placeholder="Your name"
+          aria-describedby={`${id}-msg`}
+          autoFocus={autoFocus}
+        />
         <label htmlFor={id} className="sr-only">
           Email address
         </label>
@@ -71,14 +87,13 @@ export function CourseOfferForm({ source, onDone, autoFocus }: Props) {
           placeholder="you@company.com"
           aria-invalid={error ? true : undefined}
           aria-describedby={`${id}-msg`}
-          autoFocus={autoFocus}
         />
         <button className="btn btn-gold" type="submit" disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : courseOffer.button}
         </button>
       </div>
-      <p id={`${id}-msg`} className={error ? "offer-error" : "offer-note"} aria-live="polite">
-        {error || courseOffer.privacy}
+      <p id={`${id}-msg`} className="offer-error" aria-live="polite">
+        {error}
       </p>
     </form>
   );

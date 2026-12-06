@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { courseOffer } from "@/content/event";
 import { markDismissed, popupSuppressed } from "@/lib/course-offer";
 import { CourseOfferForm } from "./CourseOfferForm";
+import { OfferInfo } from "./OfferInfo";
 
 /** Show after this long on the page… */
 const DELAY_MS = 5_000;
@@ -23,7 +24,10 @@ export function CourseOfferPopup() {
   const doneRef = useRef(false);
 
   useEffect(() => {
-    if (popupSuppressed()) return;
+    // Add ?offer to the URL to always show it, e.g. http://localhost:3005/?offer
+    const forced = new URLSearchParams(window.location.search).has("offer");
+    const hidden = () => !forced && popupSuppressed();
+    if (hidden()) return;
 
     // Don't interrupt someone who is already looking at the offer section.
     let sectionInView = false;
@@ -33,7 +37,7 @@ export function CourseOfferPopup() {
 
     const open = () => {
       const dialog = ref.current;
-      if (!dialog || dialog.open || sectionInView || popupSuppressed()) return;
+      if (!dialog || dialog.open || (sectionInView && !forced) || hidden()) return;
       cleanup();
       if (window.matchMedia(DESKTOP).matches) dialog.showModal();
       else dialog.show();
@@ -97,8 +101,10 @@ export function CourseOfferPopup() {
         ) : (
           <>
             <p className="label">{courseOffer.label}</p>
-            <h2 id="offer-pop-title">{courseOffer.title}</h2>
-            <p>{courseOffer.text}</p>
+            <div className="offer-head">
+              <h2 id="offer-pop-title">{courseOffer.title}</h2>
+              <OfferInfo />
+            </div>
             <CourseOfferForm
               source="popup"
               onDone={() => {

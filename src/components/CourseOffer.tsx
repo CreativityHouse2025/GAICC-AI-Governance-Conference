@@ -1,5 +1,6 @@
 import { courseOffer } from "@/content/event";
 import { CourseOfferForm } from "./CourseOfferForm";
+import { OfferInfo } from "./OfferInfo";
 
 /** Offer band near the end of the page, for visitors who skipped the popup. */
 export function CourseOffer() {
@@ -9,8 +10,10 @@ export function CourseOffer() {
         <div className="offer-card dark">
           <div className="offer-copy">
             <p className="label">{courseOffer.label}</p>
-            <h2 id="course-offer-title">{courseOffer.title}</h2>
-            <p>{courseOffer.text}</p>
+            <div className="offer-head">
+              <h2 id="course-offer-title">{courseOffer.title}</h2>
+              <OfferInfo />
+            </div>
           </div>
           <CourseOfferForm source="section" />
         </div>

@@ -4,18 +4,20 @@ Direction: professional and trustworthy, built from the Creativity House logo's 
 Not based on UXKIN references (not connected); based on the brand logo.
 
 ## Color
+GAICC theme: navy, blue, teal and lime from the GAICC logo. Token names are kept from the earlier plum theme.
+
 | Token | Value | Role |
 |---|---|---|
-| --plum | #603153 | Primary: buttons, links, logo colour |
-| --plum-hover | #4C2642 | Primary hover/pressed |
-| --plum-deep | #32172A | Dark sections (hero, countdown), logo shadow tone |
-| --ink | #1F1420 | Body text and headings on light |
-| --muted | #5E5360 | Secondary text (7.4:1 on white) |
-| --line | #E7DDE5 | Borders, dividers |
-| --surface | #F7F2F6 | Alternate section background |
+| --plum | #0F5C99 | Primary (GAICC blue): buttons, links |
+| --plum-hover | #0B4A7D | Primary hover/pressed |
+| --plum-deep | #0B1B33 | Dark sections (hero, countdown): GAICC navy |
+| --ink | #0F1B2D | Body text and headings on light |
+| --muted | #4F5B6B | Secondary text |
+| --line | #DCE4EE | Borders, dividers |
+| --surface | #F2F6FA | Alternate section background |
 | --bg | #FFFFFF | Page background |
-| --on-dark | #FFFFFF / #D9C9D5 | Text / secondary text on --plum-deep |
-| --accent | #E3C27A | Small labels and numerals on dark only |
+| --on-dark | #FFFFFF / #C3D0E0 | Text / secondary text on --plum-deep |
+| --accent | #C9E23C | GAICC lime: small labels, numerals and the main button on dark |
 
 Light only (no dark mode); dark is used as a section colour.
 

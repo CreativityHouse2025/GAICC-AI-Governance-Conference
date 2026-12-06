@@ -177,10 +177,10 @@ export const PARTNER_LOGO = {
  */
 export const courseOffer = {
   label: "Exclusive offer",
-  title: "20% off the AI Governance course",
-  text: "Leave your email and we'll send your 20% discount code straight to your inbox.",
-  button: "Get my 20% code",
+  title: "10% off the AI Governance course",
+  button: "Get my 10% code",
+  /** Shown when the "i" button next to the title is clicked. */
   privacy: "We'll only email you about the course. Unsubscribe any time.",
   doneTitle: "Check your inbox",
-  doneText: "Your 20% discount code is on its way.",
+  doneText: "Your 10% discount code is on its way.",
 } as const;
