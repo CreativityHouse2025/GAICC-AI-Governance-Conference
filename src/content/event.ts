@@ -64,14 +64,21 @@ export const venue = {
 } as const;
 
 /**
- * The video section. A file under /public (e.g. "/videos/creativity-house.mp4") plays
- * by itself, muted, when it scrolls into view; a YouTube or Vimeo link shows that
- * site's player instead. Leave empty to show the "coming soon" placeholder.
- * To swap the video, replace the files in public/videos (keep the names).
+ * The video section. An MP4 link plays by itself, muted, when it scrolls into view;
+ * a YouTube or Vimeo link shows that site's player instead. Leave empty to show the
+ * "coming soon" placeholder.
+ *
+ * Hosted on Bunny Stream (company account), library "GAICC Conference Website"
+ * (ID 834370), video "GAICC AI Governance Conference 2027 promo (website)".
+ * The source is 854×480, so play_480p.mp4 is the largest MP4 Bunny makes.
+ * The library blocks requests that carry no Referer header, so these URLs play
+ * on web pages but not when pasted into the address bar.
+ * To swap the video: upload the new one to that library, then paste its video ID here.
  */
-export const VIDEO_URL = "/videos/creativity-house.mp4";
-/** Still image shown before the video loads; only used for a file under /public. */
-export const VIDEO_POSTER = "/videos/creativity-house-poster.jpg";
+const BUNNY_VIDEO = "https://vz-c2893da8-ba4.b-cdn.net/8c72354b-723f-4d39-a862-b26e721917b9";
+export const VIDEO_URL = `${BUNNY_VIDEO}/play_480p.mp4`;
+/** Still image shown before the video plays (the custom thumbnail set in Bunny). */
+export const VIDEO_POSTER = `${BUNNY_VIDEO}/thumbnail_a77e859a.jpg`;
 
 export const pillars = [
   { label: "01 · Why", title: "Understand the stakes", text: "Readiness, trust and accountability when AI shapes decisions." },

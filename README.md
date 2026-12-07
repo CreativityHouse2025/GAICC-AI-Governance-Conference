@@ -52,7 +52,7 @@ src/
     course-offer.ts      Remembers if the visitor signed up or closed the popup
     site.ts              Public site URL
 public/images/           Logos, speaker and venue photos
-public/videos/           Conference video and poster
+                         (the conference video is on Bunny Stream; see VIDEO_URL in event.ts)
 ```
 
 Most content changes only need `src/content/event.ts`.
