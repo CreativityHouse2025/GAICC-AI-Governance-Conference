@@ -43,6 +43,14 @@ export function ArrowUpRightIcon() {
   );
 }
 
+export function ArrowRightIcon() {
+  return (
+    <svg {...line} strokeWidth={2}>
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
 export function LinkedInIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>

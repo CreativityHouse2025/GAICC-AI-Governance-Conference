@@ -40,12 +40,16 @@ src/
   app/
     layout.tsx           Fonts, <head> metadata, Open Graph
     page.tsx             Section order + schema.org Event data
+    register/            Registration form, Stripe Checkout action, confirmation pages
+    api/stripe/webhook/  Stripe → GoHighLevel after payment or refund
     globals.css          All styles (tokens at the top)
     sitemap.ts, robots.ts, icon.png
   components/            One component per section, plus:
     Countdown.tsx        Live countdown (client component)
     EarlyBird.tsx        Early-bird line, hides itself after the deadline
   lib/
+    registration/        Form choices (= tracker dropdowns), validation, prices, sheet rows
+    stripe.ts, ghl.ts    Server-only clients
     use-now.ts           Shared clock; returns null while prerendering
     site.ts              Public site URL
 public/images/           Logos, speaker and venue photos
@@ -54,7 +58,24 @@ public/videos/           Conference video and poster
 
 Most content changes only need `src/content/event.ts`.
 
+## Registration and payment
+
+1. The visitor fills in `/register`: pay online, or HRD Corp claim (no payment).
+2. Pay online: the server checks the form, prices it from `tickets` in `event.ts`, creates a
+   Stripe customer (so Checkout opens with their email filled in) and redirects to Stripe Checkout.
+   The whole booking rides along as Checkout metadata; nothing is stored on our side.
+3. Stripe calls `/api/stripe/webhook`. It rebuilds the row for the tracker's
+   "Stripe - Direct Payment" tab and sends it to GoHighLevel (contact, tags, note, and the optional
+   inbound webhook). A stamp on the PaymentIntent stops duplicate deliveries. Refunds update the status.
+4. HRD Corp registrations go straight to GoHighLevel, one row per participant for the "HRD Corp" tab.
+
+Set the keys in `.env.local` (see `.env.example`). To test payments locally:
+`stripe listen --forward-to localhost:3005/api/stripe/webhook`, then pay with card 4242 4242 4242 4242.
+
 ## Still to do
+
+- Standard (post-early-bird) price: `tickets.tiers[1].amount` is null, so online payment closes on 25 Dec 2026 until it is set.
+- Privacy, terms and refund pages (Stripe expects them before going live).
 
 - `footerLinks` in `src/content/event.ts`: LinkedIn and Contact have no URL yet (hidden until set).
 

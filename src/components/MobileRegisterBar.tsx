@@ -1,8 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { REGISTER_URL, event, venue } from "@/content/event";
-import { ExternalLink } from "./ExternalLink";
 import { CalendarIcon, PinIcon } from "./Icons";
 
 /**
@@ -33,9 +33,9 @@ export function MobileRegisterBar() {
           <span>{venue.name}</span>
         </p>
       </div>
-      <ExternalLink className="btn btn-gold" href={REGISTER_URL} srHint={`on ${event.organiser}`}>
+      <Link className="btn btn-gold" href={REGISTER_URL}>
         Register
-      </ExternalLink>
+      </Link>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { REGISTER_URL, event, footerLinks } from "@/content/event";
 import { EarlyBird } from "./EarlyBird";
 import { ExternalLink } from "./ExternalLink";
@@ -11,11 +12,11 @@ export function Closing() {
       <div className="wrap final">
         <h2>See you on {event.dateShort}</h2>
         <EarlyBird />
-        <p>Registration is handled by {event.organiser}.</p>
+        <p>Pay securely online, or register for an HRD Corp claim through your employer.</p>
         <div className="ctas">
-          <ExternalLink className="btn btn-gold" href={REGISTER_URL} srHint={`on ${event.organiser}`}>
+          <Link className="btn btn-gold" href={REGISTER_URL}>
             Reserve your place
-          </ExternalLink>
+          </Link>
         </div>
       </div>
       <footer>
