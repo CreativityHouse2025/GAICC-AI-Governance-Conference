@@ -9,10 +9,12 @@ export const REGISTER_URL = "/register";
 /**
  * Ticket prices in Malaysian ringgit, per seat. The server charges from this list,
  * never from what the browser sends. A tier applies until its `endsAt`; the last
- * tier applies until sales close. Set the standard price once GAICC confirms it:
- * while it is null, registration closes when the early bird ends.
+ * tier applies until sales close. Prices match GAICC's published terms
+ * (hub.gaicc.org/events/ai-governance-conference/terms): early bird MYR 588 until
+ * 24 Dec 2026, standard MYR 788 from 25 Dec 2026.
  */
 const EARLY_BIRD_AMOUNT = 588;
+const STANDARD_AMOUNT = 788;
 export const tickets = {
   currency: "MYR",
   /** Seats one payment can cover. Bigger groups make a second booking. */
@@ -22,7 +24,7 @@ export const tickets = {
   salesCloseAt: "2027-01-24T08:30:00+08:00",
   tiers: [
     { id: "early-bird", label: "Early bird", amount: EARLY_BIRD_AMOUNT, endsAt: "2026-12-25T00:00:00+08:00" },
-    { id: "standard", label: "Standard", amount: null as number | null, endsAt: null as string | null },
+    { id: "standard", label: "Standard", amount: STANDARD_AMOUNT as number | null, endsAt: null as string | null },
   ],
 } as const;
 
@@ -45,6 +47,8 @@ export const event = {
     /** Hide the early-bird line from this moment on. Same moment as the early-bird tier in `tickets`. */
     expiresAt: tickets.tiers[0].endsAt,
     note: "HRD Corp claimable",
+    /** Shown in place of the early-bird line once it has ended. */
+    standardPrice: `MYR ${STANDARD_AMOUNT}`,
   },
   /** Shown under the date, time and place in the hero. */
   hrd: {
@@ -133,7 +137,7 @@ export const programme: Slot[] = [
   { time: "15:00", kind: "Keynote 06", title: "Session to be announced", who: "Dr. Selvakumar Manickam (provisional)", whoNote: "CYRES, Universiti Sains Malaysia", faces: ["Dr. Selvakumar Manickam"] },
   { time: "15:30", kind: "Speaker session", title: "Session to be announced", who: "Ts. Dr. Tay Hui Chong", whoNote: "Malaysia CIO Network (MCION)", faces: ["Ts. Dr. Tay Hui Chong"] },
   { time: "16:00", kind: "Workshop", title: "AI Governance Practical Workshop with Govern365.ai", who: "Priya Pubalan", whoNote: "Workshop facilitator · bring a laptop", faces: ["Priya Pubalan"] },
-  { time: "17:00", kind: "Closing", title: "Closing remarks & networking", who: "Nur Isnatasha Ismail Shah, PMP", whoNote: "Auto Selection Malaysia", faces: ["Nur Isnatasha Ismail Shah, PMP"] },
+  { time: "17:00", kind: "Closing", title: "Honorarium, closing remarks & networking", who: "Nur Isnatasha Ismail Shah, PMP", whoNote: "Auto Selection Malaysia", faces: ["Nur Isnatasha Ismail Shah, PMP"] },
 ];
 
 export type Speaker = {
@@ -190,6 +194,8 @@ export const footerLinks = [
 export const GAICC_ABOUT =
   "The Global AI Certification Council (GAICC) is an ISO-authorised body focused on AI governance, compliance and certification. It certifies professionals, organisations and AI systems under ISO/IEC 42001:2023, helping them design, audit and certify ethical AI.";
 export const GAICC_URL = "https://gaicc.org";
+/** GAICC's own conference page; its /terms and /privacy are the organiser's policies. */
+export const GAICC_EVENT_URL = "https://hub.gaicc.org/events/ai-governance-conference";
 export const CH_URL = "https://www.creativity-house.com/en";
 
 export const PARTNER_LOGO = {

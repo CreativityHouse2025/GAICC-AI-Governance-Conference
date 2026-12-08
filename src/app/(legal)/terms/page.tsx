@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { event, tickets, venue } from "@/content/event";
+import { GAICC_EVENT_URL, event, tickets, venue } from "@/content/event";
 import { legal } from "@/content/legal";
 import { ContactLine, Fill, LegalPage, legalMetadata } from "../LegalPage";
 
@@ -24,10 +24,22 @@ export default function TermsPage() {
       <h2>Booking</h2>
       <ul>
         <li>
-          Prices are in Malaysian ringgit ({tickets.currency}) and are shown before you pay. The price is fixed when you start
-          checkout. <Fill todo="whether prices include SST" />
+          Prices are per seat in Malaysian ringgit ({tickets.currency}): early bird {tickets.currency} {tickets.tiers[0].amount}{" "}
+          for bookings made by 24 December 2026, and standard {tickets.currency} {tickets.tiers[1].amount} from 25 December
+          2026. The price is fixed when you start checkout. <Fill todo="whether prices include SST" />
         </li>
-        <li>One booking covers up to {tickets.maxSeats} seats. For larger groups, contact us.</li>
+        <li>
+          One booking covers up to {tickets.maxSeats} seats. <Fill todo="group rate for 5 or more delegates, and the largest booking allowed" />
+        </li>
+        <li>
+          GAICC&rsquo;s member rate is booked on{" "}
+          <a href={GAICC_EVENT_URL} target="_blank" rel="noopener noreferrer">
+            GAICC&rsquo;s conference page
+          </a>
+          , where membership is checked.
+        </li>
+        <li>Each ticket admits one person and may not be resold for profit.</li>
+        <li>If a ticket is sold at an obviously wrong price because of a pricing error, the booking may be cancelled and fully refunded.</li>
         <li>
           A paid booking is confirmed once the payment succeeds. Stripe emails your receipt straight away, and{" "}
           {event.organiser} emails the tickets before the event.
@@ -38,8 +50,9 @@ export default function TermsPage() {
       <h2>HRD Corp registrations</h2>
       <p>
         If you register for an HRD Corp claim, nothing is paid on this site. Your seats are confirmed by {event.organiser}{" "}
-        once the claim has been arranged with your employer and the training provider.{" "}
-        <Fill todo="GAICC to confirm the HRD Corp process, including what happens if the claim is not approved" />
+        once the claim has been arranged with your employer and the training provider. Registering does not guarantee that
+        HRD Corp will approve the funding, so please check with your HR team first. If funding is not approved, your
+        organisation remains responsible for paying the fee before the conference.
       </p>
 
       <h2>Changes and refunds</h2>
@@ -49,25 +62,41 @@ export default function TermsPage() {
 
       <h2>Programme changes</h2>
       <p>
-        The programme, speakers and timings may change. If a speaker cannot attend, {event.organiser} will try to arrange a
-        suitable replacement. Changes like these are not grounds for a refund.
+        The programme, speakers and session times may change, and changes are published on the event page. A change to
+        the programme is not a reason for a refund.
       </p>
 
       <h2>At the event</h2>
       <ul>
-        <li>Please bring your ticket and a photo ID. Seats are for the named attendee.</li>
+        <li>Attendees must be 18 or older.</li>
+        <li>Please bring your ticket confirmation and a photo ID. Entry may be refused if the booking can&rsquo;t be confirmed.</li>
         <li>
-          The event may be photographed or filmed for {event.organiser}&rsquo;s reporting and promotion.{" "}
-          <Fill todo="photography and filming wording from GAICC" />
+          Photos and video are taken during the conference. How {event.organiser} uses them is explained in{" "}
+          <a href={`${GAICC_EVENT_URL}/privacy`} target="_blank" rel="noopener noreferrer">
+            {event.organiser}&rsquo;s privacy policy
+          </a>
+          .
         </li>
-        <li>Attendees are expected to behave respectfully. The organiser may refuse entry to anyone who does not.</li>
+        <li>
+          Attendees are expected to treat others with respect and follow the venue&rsquo;s rules. Anyone abusive, disruptive
+          or unsafe may be refused entry or removed without a refund.
+        </li>
+        <li>Food may contain allergens. Please tell venue staff about dietary needs or serious allergies.</li>
       </ul>
+
+      <h2>Sessions and materials</h2>
+      <p>
+        Sessions are for general information and education, not legal, financial or professional advice. Speakers&rsquo;
+        views are their own. Presentations and recordings belong to {event.organiser} or the speakers and may not be recorded,
+        copied or shared without written permission.
+      </p>
 
       <h2>Liability</h2>
       <p>
         To the extent the law allows, the organiser and <Fill value={legal.seller} todo="legal company name" /> are not liable
-        for indirect losses, such as travel or accommodation costs, arising from the event or changes to it. Nothing in these
-        terms limits rights you have under Malaysian consumer law.
+        for indirect losses, such as travel or accommodation costs or lost income, and total liability is limited to the price
+        you paid for your ticket. Nothing in these terms limits your rights under Malaysia&rsquo;s Consumer Protection Act
+        1999.
       </p>
 
       <h2>Your data</h2>

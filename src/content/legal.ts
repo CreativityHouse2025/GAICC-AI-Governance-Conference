@@ -6,12 +6,14 @@
 export const legal = {
   draft: true,
   lastUpdated: "8 December 2026",
-  /** Legal name of the company that holds the Stripe account and takes the payment. */
-  seller: "",
+  /** Legal name of the company that holds the Stripe account and takes the payment (confirmed 8 Dec 2026). */
+  seller: "Creativity House Sdn Bhd",
   /** Its company registration number (SSM). */
   sellerRegNo: "",
-  /** Where visitors send privacy, refund and booking questions. */
-  contactEmail: "",
+  /** Where visitors send privacy, refund and booking questions. From creativity-house.com. */
+  contactEmail: "info@creativity-house.com",
+  /** Registered address, from creativity-house.com. */
+  sellerAddress: "SA-18-07 Menara Paragon, Persiaran Bestari, 63000 Cyberjaya, Selangor, Malaysia",
 };
 
 /** Policy pages, in the order they are linked from the footers. */
