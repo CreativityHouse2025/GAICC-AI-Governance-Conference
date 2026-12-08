@@ -1,7 +1,7 @@
 "use server";
 
 import { event, venue } from "@/content/event";
-import { TAGS, noteFrom, syncToGhl } from "@/lib/ghl";
+import { TAGS, isGhlConfigured, noteFrom, syncToGhl } from "@/lib/ghl";
 import { tierAt } from "@/lib/registration/pricing";
 import { hrdRows, newRegistrationId, payMetadata } from "@/lib/registration/records";
 import { validateHrd, validatePay, type FieldErrors } from "@/lib/registration/validate";
@@ -96,6 +96,10 @@ export async function submitHrd(input: unknown): Promise<SubmitResult> {
   const parsed = validateHrd(input);
   if (!parsed.ok) return { ok: false, message: "Please check the highlighted fields.", errors: parsed.errors };
   if (isBot(input)) return { ok: false, message: TRY_AGAIN };
+  // In production without the CRM connected, say so plainly instead of a "try again" error.
+  if (process.env.NODE_ENV === "production" && !isGhlConfigured()) {
+    return { ok: false, message: "HRD Corp registration isn't switched on yet. Please check back soon." };
+  }
 
   const r = parsed.data;
   const id = newRegistrationId();

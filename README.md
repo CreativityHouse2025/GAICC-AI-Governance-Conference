@@ -86,4 +86,6 @@ Set the keys in `.env.local` (see `.env.example`). To test payments locally:
 ## Deploy
 
 Works on any Node host; Vercel needs no configuration. Set `NEXT_PUBLIC_SITE_URL` to the
-public URL (see `.env.example`) so canonical links, Open Graph and the sitemap are correct.
+public URL (see `.env.example`) so canonical links, Open Graph, the sitemap and Stripe's return
+links are correct. On Vercel it can be left unset until the domain is connected: the Vercel
+production address (or the branch preview address) is used instead.
