@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { event } from "@/content/event";
-import { ContactLine, Fill, LegalPage, legalMetadata } from "../LegalPage";
+import { legal } from "@/content/legal";
+import { ContactLine, LegalPage, legalMetadata } from "../LegalPage";
 
 export const metadata = legalMetadata(
   "Refund policy",
@@ -49,9 +50,7 @@ export default function RefundsPage() {
       <ul>
         <li>Approved refunds go back to the card or account you paid with, through Stripe.</li>
         <li>They usually appear within 5 to 10 business days, depending on your bank.</li>
-        <li>
-          <Fill todo="who handles refund requests: Creativity House or GAICC" />
-        </li>
+        <li>Payments on this site are taken by {legal.seller}, so it processes approved refunds.</li>
       </ul>
 
       <h2>HRD Corp registrations</h2>

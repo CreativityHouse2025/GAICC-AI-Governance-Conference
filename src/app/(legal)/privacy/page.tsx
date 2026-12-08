@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       <h2>Who we are</h2>
       <p>
         This registration site is run by <Fill value={legal.seller} todo="legal company name" />
-        {legal.sellerRegNo ? ` (${legal.sellerRegNo})` : null} on behalf of the event organiser, the {event.organiserFull} (
+        {legal.sellerRegNo ? ` (${legal.sellerRegNo})` : null}, {legal.sellerAddress}, on behalf of the event organiser, the {event.organiserFull} (
         {event.organiser}). Creativity House is the conference&rsquo;s media sponsor. We handle personal data in line with
         Malaysia&rsquo;s Personal Data Protection Act 2010 (PDPA).
       </p>
@@ -78,7 +78,7 @@ export default function PrivacyPage() {
           store the registration records.
         </li>
         <li>
-          Our website hosting provider, <Fill todo="hosting provider" />, and <strong>Bunny.net</strong>, which streams the
+          Our website hosting provider, <strong>Vercel</strong>, and <strong>Bunny.net</strong>, which streams the
           event video.
         </li>
       </ul>
@@ -95,8 +95,8 @@ export default function PrivacyPage() {
 
       <h2>How long we keep it</h2>
       <p>
-        We keep registration records for <Fill todo="retention period, for example 7 years for accounting records" /> after
-        the event, then delete or anonymise them.
+        We keep registration records for as long as we need them for the event, and payment records for as long as tax
+        and accounting laws require. After that we delete or anonymise them.
       </p>
 
       <h2>Your rights</h2>
