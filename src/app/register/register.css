@@ -1,9 +1,4 @@
 /* Registration pages (/register and its confirmation pages). Tokens: see DESIGN.md. */
-.reg-page { min-height: 100vh; display: flex; flex-direction: column; background: var(--surface); }
-.reg-page main { flex: 1; }
-.reg-nav { position: static; }
-.reg-back { margin-left: auto; color: var(--on-dark-2); font: 500 15px/20px var(--f-body); text-decoration: none; padding: 10px 4px; white-space: nowrap; }
-.reg-back:hover { color: #fff; }
 
 .reg-hero { padding: 56px 0 64px; background: radial-gradient(900px 420px at 50% -20%, rgba(15, 92, 153, 0.85), transparent 65%), var(--plum-deep); }
 .reg-hero .eyebrow { margin-bottom: 12px; }
@@ -105,7 +100,6 @@ textarea.reg-input { resize: vertical; min-height: 96px; }
 .reg-done-card > p { color: var(--muted); margin-bottom: 20px; }
 .reg-done-card .reg-total { margin-bottom: 16px; }
 
-.reg-foot { padding: 24px 0 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 20px; }
 
 @media (max-width: 960px) {
   .reg-grid { grid-template-columns: 1fr; }
@@ -125,8 +119,6 @@ textarea.reg-input { resize: vertical; min-height: 96px; }
   .reg-routes, .reg-fields, .reg-fields.three { grid-template-columns: 1fr; }
   .reg-done { padding-block: 32px 64px; }
   .reg-done-card { padding: 28px 20px; }
-  .reg-back { font-size: 14px; }
 }
-@media (max-width: 400px) {
-  .reg-nav .ch-role { display: none; }
-}
+.reg-fine.reg-policies { display: block; margin-top: -6px; }
+.reg-policies a { color: var(--plum); }

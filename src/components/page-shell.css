@@ -1,0 +1,18 @@
+/* PageShell: slim header and footer for the registration and policy pages. Tokens: see DESIGN.md. */
+.shell-page { min-height: 100vh; display: flex; flex-direction: column; background: var(--surface); }
+.shell-page main { flex: 1; }
+.shell-nav { position: static; }
+.shell-back { margin-left: auto; color: var(--on-dark-2); font: 500 15px/20px var(--f-body); text-decoration: none; padding: 10px 4px; white-space: nowrap; }
+.shell-back:hover { color: #fff; }
+.shell-foot { padding: 24px 0 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 20px; }
+.shell-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+.shell-foot p { max-width: 72ch; }
+.shell-foot nav { display: flex; gap: 20px; }
+.shell-foot a { color: var(--ink); }
+
+@media (max-width: 640px) {
+  .shell-back { font-size: 14px; }
+}
+@media (max-width: 400px) {
+  .shell-nav .ch-role { display: none; }
+}
