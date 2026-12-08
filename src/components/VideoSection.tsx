@@ -32,8 +32,8 @@ export function VideoSection() {
   return (
     <section id="video" aria-labelledby="video-title">
       <div className="wrap">
-        <SectionHead id="video-title" label="Watch" title="Why we're backing responsible AI">
-          A short message from Creativity House about our part in the conference.
+        <SectionHead id="video-title" label="Watch" title="The conference in one minute">
+          One day in Kuala Lumpur bringing together policymakers, lawmakers and practitioners shaping AI governance.
         </SectionHead>
         <div className="video">
           {src ? (
