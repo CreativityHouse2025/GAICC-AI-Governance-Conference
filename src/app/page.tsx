@@ -9,7 +9,8 @@ import { SiteNav } from "@/components/SiteNav";
 import { Speakers } from "@/components/Speakers";
 import { Venue } from "@/components/Venue";
 import { VideoSection } from "@/components/VideoSection";
-import { REGISTER_URL, event, speakers, venue } from "@/content/event";
+import { REGISTER_URL, event, speakers, tickets, venue } from "@/content/event";
+import { siteUrl } from "@/lib/site";
 
 /** schema.org Event data so search engines can show date, place and tickets. */
 const eventJsonLd = {
@@ -36,8 +37,8 @@ const eventJsonLd = {
   performer: speakers.map((s) => ({ "@type": "Person", name: s.name })),
   offers: {
     "@type": "Offer",
-    url: REGISTER_URL,
-    price: "588",
+    url: `${siteUrl}${REGISTER_URL}`,
+    price: String(tickets.tiers[0].amount),
     priceCurrency: "MYR",
     availability: "https://schema.org/InStock",
   },

@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { PARTNER_LOGO, REGISTER_URL, event } from "@/content/event";
-import { ExternalLink } from "./ExternalLink";
+import { PARTNER_LOGO, REGISTER_URL } from "@/content/event";
 
 const LINKS = [
   { id: "conference", label: "Overview" },
@@ -99,14 +99,14 @@ export function SiteNav() {
               </li>
             ))}
           </ul>
-          <ExternalLink className="btn btn-gold nav-cta-mobile" href={REGISTER_URL} srHint={`on ${event.organiser}`}>
+          <Link className="btn btn-gold nav-cta-mobile" href={REGISTER_URL}>
             Register
-          </ExternalLink>
+          </Link>
         </nav>
 
-        <ExternalLink className="btn btn-gold nav-cta" href={REGISTER_URL} srHint={`on ${event.organiser}`}>
+        <Link className="btn btn-gold nav-cta" href={REGISTER_URL}>
           Register
-        </ExternalLink>
+        </Link>
         <button
           type="button"
           className="nav-toggle"

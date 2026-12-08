@@ -1,9 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import { REGISTER_URL, event, venue } from "@/content/event";
 import { Countdown } from "./Countdown";
 import { EarlyBird } from "./EarlyBird";
-import { ExternalLink } from "./ExternalLink";
-import { ArrowUpRightIcon, BadgeCheckIcon, CalendarIcon, ClockIcon, PinIcon, PlayIcon } from "./Icons";
+import { ArrowRightIcon, BadgeCheckIcon, CalendarIcon, ClockIcon, PinIcon, PlayIcon } from "./Icons";
 
 export function Hero() {
   return (
@@ -51,10 +51,10 @@ export function Hero() {
           <Countdown />
 
           <div className="ctas">
-            <ExternalLink className="btn btn-gold" href={REGISTER_URL}>
-              Register on {event.organiser}
-              <ArrowUpRightIcon />
-            </ExternalLink>
+            <Link className="btn btn-gold" href={REGISTER_URL}>
+              Register now
+              <ArrowRightIcon />
+            </Link>
             <a className="btn btn-secondary" href="#video">
               <PlayIcon />
               Watch the video

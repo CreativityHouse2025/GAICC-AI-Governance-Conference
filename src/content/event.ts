@@ -3,7 +3,28 @@
  * speakers or links; the components only handle layout.
  */
 
-export const REGISTER_URL = "https://hub.gaicc.org/events/ai-governance-conference";
+/** Every Register button points here: our own registration page. */
+export const REGISTER_URL = "/register";
+
+/**
+ * Ticket prices in Malaysian ringgit, per seat. The server charges from this list,
+ * never from what the browser sends. A tier applies until its `endsAt`; the last
+ * tier applies until sales close. Set the standard price once GAICC confirms it:
+ * while it is null, registration closes when the early bird ends.
+ */
+const EARLY_BIRD_AMOUNT = 588;
+export const tickets = {
+  currency: "MYR",
+  /** Seats one payment can cover. Bigger groups make a second booking. */
+  maxSeats: 10,
+  /** Participants one HRD Corp registration can list. */
+  maxHrdParticipants: 20,
+  salesCloseAt: "2027-01-24T08:30:00+08:00",
+  tiers: [
+    { id: "early-bird", label: "Early bird", amount: EARLY_BIRD_AMOUNT, endsAt: "2026-12-25T00:00:00+08:00" },
+    { id: "standard", label: "Standard", amount: null as number | null, endsAt: null as string | null },
+  ],
+} as const;
 
 export const event = {
   name: "AI Governance Conference",
@@ -19,10 +40,10 @@ export const event = {
   timeLabel: "08:30–17:30 MYT",
   doorsLabel: "Doors open 08:30 MYT, Sunday 24 January 2027",
   earlyBird: {
-    price: "MYR 588",
+    price: `MYR ${EARLY_BIRD_AMOUNT}`,
     untilLabel: "24 December 2026",
-    /** Hide the early-bird line from this moment on. */
-    expiresAt: "2026-12-25T00:00:00+08:00",
+    /** Hide the early-bird line from this moment on. Same moment as the early-bird tier in `tickets`. */
+    expiresAt: tickets.tiers[0].endsAt,
     note: "HRD Corp claimable",
   },
   /** Shown under the date, time and place in the hero. */
