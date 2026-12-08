@@ -6,6 +6,7 @@ import { TAGS, isGhlConfigured, noteFrom, syncToGhl } from "@/lib/ghl";
 import { tierAt } from "@/lib/registration/pricing";
 import { hrdRows, newRegistrationId, payMetadata } from "@/lib/registration/records";
 import { validateHrd, validatePay, type FieldErrors } from "@/lib/registration/validate";
+import { BASE_PATH } from "@/lib/base-path";
 import { siteUrl } from "@/lib/site";
 import { getStripe } from "@/lib/stripe";
 
@@ -18,20 +19,22 @@ export type SubmitResult = { ok: true; url: string } | { ok: false; message: str
 const TRY_AGAIN = "Something went wrong on our side and nothing was charged. Please try again in a minute.";
 
 /**
- * Where Stripe sends the visitor back to: the address they are actually on, so it works on the vercel.app
- * address, branch previews and the custom domain alike. Only our own hosts are trusted; anything else
- * falls back to the configured site URL.
+ * Where Stripe sends the visitor back to: the address they are actually on (the main domain, the vercel.app
+ * address or a branch preview), base path included. Only our own hosts are trusted; anything else falls back
+ * to the configured site URL.
  */
 async function returnOrigin(): Promise<string> {
   const h = await headers();
   const host = (h.get("x-forwarded-host") ?? h.get("host") ?? "").split(",")[0].trim().toLowerCase();
   const ours =
     host === new URL(siteUrl).host ||
+    host === "www.creativity-house.com" ||
+    host === "creativity-house.com" ||
     /^gaicc-ai-governance-conf[a-z0-9-]*\.vercel\.app$/.test(host) ||
     /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host);
   if (!ours) return siteUrl;
   const local = host.startsWith("localhost") || host.startsWith("127.0.0.1");
-  return `${local ? "http" : "https"}://${host}`;
+  return `${local ? "http" : "https"}://${host}${BASE_PATH}`;
 }
 
 /** Bots fill every field, people never see this one. */
@@ -151,5 +154,5 @@ export async function submitHrd(input: unknown): Promise<SubmitResult> {
     return { ok: false, message: "We couldn't send your registration just now. Please try again in a minute." };
   }
 
-  return { ok: true, url: `/register/received?ref=${encodeURIComponent(id)}` };
+  return { ok: true, url: `${BASE_PATH}/register/received?ref=${encodeURIComponent(id)}` };
 }

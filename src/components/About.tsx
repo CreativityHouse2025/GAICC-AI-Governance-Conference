@@ -3,6 +3,7 @@ import { ABOUT_TEXT, CH_URL, GAICC_ABOUT, GAICC_URL, PARTNER_LOGO } from "@/cont
 import { ExternalLink } from "./ExternalLink";
 import { ArrowUpRightIcon } from "./Icons";
 import { SectionHead } from "./SectionHead";
+import { withBase } from "@/lib/base-path";
 
 export function About() {
   return (
@@ -15,7 +16,7 @@ export function About() {
           <article className="about-card ch">
             <div className="about-logo">
               <Image
-                src="/images/creativity-house-logo-transparent.png"
+                src={withBase("/images/creativity-house-logo-transparent.png")}
                 alt=""
                 width={664}
                 height={672}

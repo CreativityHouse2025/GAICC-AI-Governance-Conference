@@ -13,7 +13,7 @@ Needs Node 20.9 or later and [pnpm](https://pnpm.io) (the version is pinned in
 
 ```sh
 pnpm install
-pnpm dev           # http://localhost:3005, reloads as you edit
+pnpm dev           # http://localhost:3005/gaicc, reloads as you edit
 ```
 
 | Script | What it does |
@@ -66,13 +66,13 @@ Most content changes only need `src/content/event.ts`.
 2. Pay online: the server checks the form, prices it from `tickets` in `event.ts`, creates a
    Stripe customer (so Checkout opens with their email filled in) and redirects to Stripe Checkout.
    The whole booking rides along as Checkout metadata; nothing is stored on our side.
-3. Stripe calls `/api/stripe/webhook`. It rebuilds the row for the tracker's
+3. Stripe calls `/gaicc/api/stripe/webhook`. It rebuilds the row for the tracker's
    "Stripe - Direct Payment" tab and sends it to GoHighLevel (contact, tags, note, and the optional
    inbound webhook). A stamp on the PaymentIntent stops duplicate deliveries. Refunds update the status.
 4. HRD Corp registrations go straight to GoHighLevel, one row per participant for the "HRD Corp" tab.
 
 Set the keys in `.env.local` (see `.env.example`). To test payments locally:
-`stripe listen --forward-to localhost:3005/api/stripe/webhook`, then pay with card 4242 4242 4242 4242.
+`stripe listen --forward-to localhost:3005/gaicc/api/stripe/webhook`, then pay with card 4242 4242 4242 4242.
 
 ## Still to do
 
@@ -84,7 +84,39 @@ Set the keys in `.env.local` (see `.env.example`). To test payments locally:
 
 ## Deploy
 
-Works on any Node host; Vercel needs no configuration. Set `NEXT_PUBLIC_SITE_URL` to the
-public URL (see `.env.example`) so canonical links, Open Graph, the sitemap and Stripe's return
-links are correct. On Vercel it can be left unset until the domain is connected: the Vercel
-production address (or the branch preview address) is used instead.
+Hosted on Vercel (Creativity House team, project `gaicc-ai-governance-conference`). Every push to
+`main` goes live; every branch gets a preview link.
+
+The site lives under **`/gaicc`** (`basePath` in `next.config.ts`, value in `src/lib/base-path.ts`):
+locally at http://localhost:3005/gaicc, on Vercel at https://gaicc-ai-governance-conference.vercel.app/gaicc.
+Image `src` values and plain `<a>` links need `withBase()`; `next/link` adds the prefix itself.
+
+`NEXT_PUBLIC_SITE_URL` is the public URL including `/gaicc`, used for canonical links, Open Graph and
+the sitemap. Leave it unset until the main domain forwards `/gaicc` (the vercel.app address is used),
+then set it to `https://www.creativity-house.com/gaicc`. Stripe's return links follow the visitor's
+own host, so they work on every address.
+
+### Hosting under creativity-house.com/gaicc
+
+The main Creativity House site (a separate Next.js project) forwards `/gaicc` here (Next.js
+multi-zones). It needs two changes:
+
+1. Rewrites in its `next.config`:
+
+   ```js
+   async rewrites() {
+     return {
+       beforeFiles: [
+         { source: "/gaicc", destination: "https://gaicc-ai-governance-conference.vercel.app/gaicc" },
+         { source: "/gaicc/:path*", destination: "https://gaicc-ai-governance-conference.vercel.app/gaicc/:path*" },
+       ],
+     };
+   }
+   ```
+
+2. Its language middleware (`middleware.ts` / `proxy.ts`) must leave `/gaicc` alone, otherwise
+   `/gaicc` is redirected to `/ar/gaicc` before the rewrite runs. Either add `gaicc` to the
+   exclusions in its `matcher`, or return early: `if (pathname.startsWith("/gaicc")) return NextResponse.next();`
+
+Its `robots.txt` can list `Sitemap: https://www.creativity-house.com/gaicc/sitemap.xml`. When the
+conference is over, removing the two rewrites takes the page down.
