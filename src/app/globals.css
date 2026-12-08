@@ -84,11 +84,14 @@ ul, ol { list-style: none; }
 .site-nav.open .nav-toggle span:last-child { transform: translateY(-4px) rotate(-45deg); }
 .ch-card { display: flex; flex-direction: column; align-items: center; gap: 6px; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.35)); transition: transform 0.25s ease; }
 .ch-card:hover { transform: translateY(-2px); }
-.logos .ch { height: 52px; width: auto; }
+.logos .ch { height: 40px; width: auto; }
 .ch-role { display: flex; align-items: center; gap: 8px; color: var(--ch-blush); font: 600 8.5px/1 var(--f-body); letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
 .ch-role::before, .ch-role::after { content: ""; width: 14px; height: 1px; background: var(--ch-gold); }
 .logos .ch-role::before, .logos .ch-role::after { display: none; }
 .ch-card { gap: 4px; }
+/* Nav: the original plum logo sits on a white badge so it reads on the dark bar. */
+.logos .ch-card { padding: 6px 10px 5px; border-radius: 10px; background: #fff; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.25)); }
+.logos .ch-role { color: var(--ch-plum); }
 .logos .x { color: var(--accent); font: 400 22px/1 var(--f-head); opacity: 0.8; }
 .partner-logo { height: 44px; width: auto; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.35)); transition: transform 0.25s ease; }
 .partner-logo:hover { transform: translateY(-2px); }
@@ -357,7 +360,8 @@ footer { padding: 40px 0 48px; border-top: 1px solid rgba(255, 255, 255, 0.12); 
   html { scroll-padding-top: 68px; }
   .nav-bar { min-height: 64px; }
   .logos { gap: 10px; }
-  .logos .ch { height: 40px; }
+  .logos .ch { height: 30px; }
+  .logos .ch-card { padding: 5px 8px 4px; border-radius: 8px; }
   .ch-card { gap: 4px; }
   .ch-role { font-size: 7.5px; letter-spacing: 0.1em; }
   .ch-role::before, .ch-role::after { width: 8px; }
@@ -398,7 +402,7 @@ footer { padding: 40px 0 48px; border-top: 1px solid rgba(255, 255, 255, 0.12); 
 @media (max-width: 400px) {
   .nav-bar { gap: 10px; }
   .logos { gap: 8px; }
-  .logos .ch { height: 38px; }
+  .logos .ch { height: 28px; }
   .partner-logo { height: 27px; }
   .logos .x { font-size: 14px; }
   .ch-role { gap: 5px; font-size: 7px; letter-spacing: 0.08em; }

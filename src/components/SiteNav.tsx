@@ -62,7 +62,7 @@ export function SiteNav() {
           <span className="ch-card">
             <Image
               className="ch"
-              src="/images/creativity-house-lockup-on-dark.png"
+              src="/images/creativity-house-lockup.png"
               alt=""
               width={474}
               height={195}
