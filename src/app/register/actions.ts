@@ -1,5 +1,6 @@
 "use server";
 
+import { headers } from "next/headers";
 import { event, venue } from "@/content/event";
 import { TAGS, isGhlConfigured, noteFrom, syncToGhl } from "@/lib/ghl";
 import { tierAt } from "@/lib/registration/pricing";
@@ -15,6 +16,23 @@ import { getStripe } from "@/lib/stripe";
 export type SubmitResult = { ok: true; url: string } | { ok: false; message: string; errors?: FieldErrors };
 
 const TRY_AGAIN = "Something went wrong on our side and nothing was charged. Please try again in a minute.";
+
+/**
+ * Where Stripe sends the visitor back to: the address they are actually on, so it works on the vercel.app
+ * address, branch previews and the custom domain alike. Only our own hosts are trusted; anything else
+ * falls back to the configured site URL.
+ */
+async function returnOrigin(): Promise<string> {
+  const h = await headers();
+  const host = (h.get("x-forwarded-host") ?? h.get("host") ?? "").split(",")[0].trim().toLowerCase();
+  const ours =
+    host === new URL(siteUrl).host ||
+    /^gaicc-ai-governance-conf[a-z0-9-]*\.vercel\.app$/.test(host) ||
+    /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host);
+  if (!ours) return siteUrl;
+  const local = host.startsWith("localhost") || host.startsWith("127.0.0.1");
+  return `${local ? "http" : "https"}://${host}`;
+}
 
 /** Bots fill every field, people never see this one. */
 function isBot(input: unknown): boolean {
@@ -39,6 +57,7 @@ export async function startCheckout(input: unknown): Promise<SubmitResult> {
   const id = newRegistrationId();
   const metadata = payMetadata(id, r, tier.id);
 
+  const origin = await returnOrigin();
   try {
     // A customer record lets Checkout open with the email already filled in;
     // the visitor only adds their payment details.
@@ -78,8 +97,8 @@ export async function startCheckout(input: unknown): Promise<SubmitResult> {
         locale: "en",
         // Seats are not held, so an abandoned checkout simply lapses.
         expires_at: Math.floor(Date.now() / 1000) + 60 * 60,
-        success_url: `${siteUrl}/register/success?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${siteUrl}/register?cancelled=1`,
+        success_url: `${origin}/register/success?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${origin}/register?cancelled=1`,
       },
       { idempotencyKey: `checkout-${id}` },
     );
