@@ -76,7 +76,6 @@ Set the keys in `.env.local` (see `.env.example`). To test payments locally:
 
 ## Still to do
 
-- Standard (post-early-bird) price: `tickets.tiers[1].amount` is null, so online payment closes on 25 Dec 2026 until it is set.
 - Policy pages (`/privacy`, `/terms`, `/refunds`) are drafts. Fill in `src/content/legal.ts`, replace every
   highlighted "To confirm" placeholder with GAICC's wording, then set `legal.draft` to false. That removes the
   draft banner, allows indexing and adds the pages to the sitemap.

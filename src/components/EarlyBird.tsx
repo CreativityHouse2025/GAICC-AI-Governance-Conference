@@ -5,11 +5,17 @@ import { useNow } from "@/lib/use-now";
 
 const EXPIRES = Date.parse(event.earlyBird.expiresAt);
 
-/** The early-bird line, hidden once the offer has ended. */
+/** The early-bird line; once the offer has ended, the standard price instead. */
 export function EarlyBird({ className }: { className?: string }) {
   const now = useNow();
-  if (now !== null && now >= EXPIRES) return null;
-  const { price, untilLabel, note } = event.earlyBird;
+  const { price, untilLabel, note, standardPrice } = event.earlyBird;
+  if (now !== null && now >= EXPIRES) {
+    return (
+      <p className={className}>
+        <strong>Tickets {standardPrice}</strong> · {note}
+      </p>
+    );
+  }
   return (
     <p className={className}>
       <strong>Early bird {price}</strong> until {untilLabel} · {note}
