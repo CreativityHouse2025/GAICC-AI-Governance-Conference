@@ -36,20 +36,17 @@ Use pnpm only: don't commit a `package-lock.json` or `yarn.lock`.
 
 ```
 src/
-  content/event.ts       All copy and data: dates, programme, speakers, venue, offer, links
+  content/event.ts       All copy and data: dates, programme, speakers, venue, links
   app/
     layout.tsx           Fonts, <head> metadata, Open Graph
     page.tsx             Section order + schema.org Event data
     globals.css          All styles (tokens at the top)
-    api/course-offer/    Receives course-discount sign-ups (placeholder, see below)
     sitemap.ts, robots.ts, icon.png
   components/            One component per section, plus:
     Countdown.tsx        Live countdown (client component)
     EarlyBird.tsx        Early-bird line, hides itself after the deadline
-    CourseOffer*.tsx     Discount popup, offer section and their shared form
   lib/
     use-now.ts           Shared clock; returns null while prerendering
-    course-offer.ts      Remembers if the visitor signed up or closed the popup
     site.ts              Public site URL
 public/images/           Logos, speaker and venue photos
 public/videos/           Conference video and poster
@@ -59,8 +56,6 @@ Most content changes only need `src/content/event.ts`.
 
 ## Still to do
 
-- `/api/course-offer` doesn't send anything yet: it accepts the form and answers OK.
-  It needs an email service before the offer goes live.
 - `footerLinks` in `src/content/event.ts`: LinkedIn and Contact have no URL yet (hidden until set).
 
 ## Deploy

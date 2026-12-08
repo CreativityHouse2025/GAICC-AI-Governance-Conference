@@ -170,17 +170,3 @@ export const PARTNER_LOGO = {
   height: 144,
   alt: "GAICC AI Governance Summit Malaysia 2027",
 };
-
-/**
- * Email sign-up for the course discount: shown in the delayed popup and in the
- * offer section near the end of the page. Edit the wording here.
- */
-export const courseOffer = {
-  label: "Exclusive offer",
-  title: "10% off the AI Governance course",
-  button: "Get my 10% code",
-  /** Shown when the "i" button next to the title is clicked. */
-  privacy: "We'll only email you about the course. Unsubscribe any time.",
-  doneTitle: "Check your inbox",
-  doneText: "Your 10% discount code is on its way.",
-} as const;
