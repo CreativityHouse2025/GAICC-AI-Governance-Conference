@@ -37,10 +37,12 @@ Use pnpm only: don't commit a `package-lock.json` or `yarn.lock`.
 ```
 src/
   content/event.ts       All copy and data: dates, programme, speakers, venue, links
+  content/legal.ts       Facts for the policy pages (company name, contact email, draft flag)
   app/
     layout.tsx           Fonts, <head> metadata, Open Graph
     page.tsx             Section order + schema.org Event data
     register/            Registration form, Stripe Checkout action, confirmation pages
+    (legal)/             Privacy, terms and refund pages (/privacy, /terms, /refunds)
     api/stripe/webhook/  Stripe → GoHighLevel after payment or refund
     globals.css          All styles (tokens at the top)
     sitemap.ts, robots.ts, icon.png
@@ -75,7 +77,9 @@ Set the keys in `.env.local` (see `.env.example`). To test payments locally:
 ## Still to do
 
 - Standard (post-early-bird) price: `tickets.tiers[1].amount` is null, so online payment closes on 25 Dec 2026 until it is set.
-- Privacy, terms and refund pages (Stripe expects them before going live).
+- Policy pages (`/privacy`, `/terms`, `/refunds`) are drafts. Fill in `src/content/legal.ts`, replace every
+  highlighted "To confirm" placeholder with GAICC's wording, then set `legal.draft` to false. That removes the
+  draft banner, allows indexing and adds the pages to the sitemap.
 
 - `footerLinks` in `src/content/event.ts`: LinkedIn and Contact have no URL yet (hidden until set).
 

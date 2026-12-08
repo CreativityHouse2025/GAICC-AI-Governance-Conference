@@ -1,0 +1,24 @@
+/* Policy pages (/privacy, /terms, /refunds). Tokens: see DESIGN.md. */
+.legal-hero { padding: 56px 0 64px; background: radial-gradient(900px 420px at 50% -20%, rgba(15, 92, 153, 0.85), transparent 65%), var(--plum-deep); }
+.legal-hero .eyebrow { margin-bottom: 12px; }
+.legal-hero h1 { font-size: clamp(32px, 4.4vw, 48px); line-height: 1.1; }
+.legal-intro { margin-top: 12px; color: var(--on-dark-2); max-width: 64ch; }
+
+.legal-body { margin-top: -32px; padding-bottom: 96px; }
+.legal { max-width: 800px; padding: 40px 48px; border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; box-shadow: 0 1px 2px rgba(11, 27, 51, 0.04); color: var(--ink); font-size: 16px; line-height: 26px; }
+.legal-draft { margin-bottom: 20px; padding: 14px 18px; border: 1px solid #f0d58a; border-radius: var(--r-sm); background: #fff8e3; color: #5c4400; font-size: 15px; line-height: 23px; }
+.legal-updated { color: var(--muted); font-size: 14px; }
+.legal h2 { margin: 36px 0 10px; font: 600 22px/30px var(--f-head); }
+.legal h3 { margin: 22px 0 6px; font: 600 17px/24px var(--f-head); }
+.legal p + p, .legal ul + p, .legal p + ul { margin-top: 12px; }
+.legal ul { padding-left: 22px; list-style: disc; }
+.legal li + li { margin-top: 6px; }
+.legal a { color: var(--plum); }
+.legal-todo { padding: 1px 4px; border-radius: 4px; background: #fff1b8; color: #5c4400; font-weight: 500; }
+
+@media (max-width: 640px) {
+  .legal-hero { padding: 36px 0 52px; }
+  .legal-body { padding-bottom: 64px; }
+  .legal { padding: 24px 18px; border-radius: 12px; font-size: 15px; line-height: 24px; }
+  .legal h2 { margin-top: 28px; font-size: 20px; line-height: 28px; }
+}

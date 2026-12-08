@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { REGISTER_URL, event, footerLinks } from "@/content/event";
+import { legalLinks } from "@/content/legal";
 import { EarlyBird } from "./EarlyBird";
 import { ExternalLink } from "./ExternalLink";
 
@@ -43,6 +44,13 @@ export function Closing() {
               ))}
             </nav>
           ) : null}
+          <nav aria-label="Policies">
+            {legalLinks.map((l) => (
+              <Link key={l.href} href={l.href}>
+                {l.label}
+              </Link>
+            ))}
+          </nav>
           <p className="credit">
             Hero photo: Petronas Towers by Vyacheslav Argenberg,{" "}
             <a href="https://commons.wikimedia.org/wiki/File:Kuala_Lumpur,_Malaysia,_Petronas_Towers_at_night_2.jpg" target="_blank" rel="noopener noreferrer">

@@ -298,6 +298,8 @@ export function RegistrationForm() {
               <p className="reg-fine">
                 <LockIcon /> You&rsquo;ll enter your payment details on Stripe&rsquo;s secure page. We never see your card number.
               </p>
+              <PolicyLinks />
+
             </div>
           </>
         ) : (
@@ -376,6 +378,8 @@ export function RegistrationForm() {
               <p className="reg-fine">
                 Seats are confirmed once the claim is approved. HRD Corp programme no. {HRD_PROGRAMME.programmeNo}.
               </p>
+              <PolicyLinks />
+
             </div>
           </>
         )}
@@ -574,6 +578,27 @@ function Stepper({ label, value, min, max, onChange, note }: { label: string; va
       </div>
       {note ? <p className="reg-hint">{note}</p> : null}
     </div>
+  );
+}
+
+/** Under the submit button: registering means agreeing to the policies. They open in a new tab so the form stays filled. */
+function PolicyLinks() {
+  return (
+    <p className="reg-fine reg-policies">
+      By registering you agree to the{" "}
+      <a href="/terms" target="_blank" rel="noopener">
+        terms
+      </a>
+      ,{" "}
+      <a href="/refunds" target="_blank" rel="noopener">
+        refund policy
+      </a>{" "}
+      and{" "}
+      <a href="/privacy" target="_blank" rel="noopener">
+        privacy policy
+      </a>
+      <span className="sr-only"> (links open in a new tab)</span>.
+    </p>
   );
 }
 
