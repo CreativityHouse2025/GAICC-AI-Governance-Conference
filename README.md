@@ -49,7 +49,7 @@ src/
     use-now.ts           Shared clock; returns null while prerendering
     site.ts              Public site URL
 public/images/           Logos, speaker and venue photos
-public/videos/           Conference video and poster
+                         (the conference video is on Bunny Stream; see VIDEO_URL in event.ts)
 ```
 
 Most content changes only need `src/content/event.ts`.
