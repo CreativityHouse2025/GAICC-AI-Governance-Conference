@@ -16,3 +16,10 @@
 @media (max-width: 400px) {
   .shell-nav .ch-role { display: none; }
 }
+
+/* 404 page (src/app/not-found.tsx). */
+.shell-404 { padding-block: 96px 120px; text-align: center; }
+.shell-404 .label { color: var(--plum); }
+.shell-404 h1 { margin: 8px 0 12px; font-size: clamp(30px, 4vw, 44px); line-height: 1.15; }
+.shell-404 > p:not(.label) { max-width: 46ch; margin: 0 auto; color: var(--muted); }
+.shell-404-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
