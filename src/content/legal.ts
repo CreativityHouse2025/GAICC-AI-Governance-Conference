@@ -4,8 +4,8 @@
  * `draft` to false: that removes the draft banner and lets search engines index the pages.
  */
 export const legal = {
-  draft: true,
-  lastUpdated: "8 December 2026",
+  draft: false,
+  lastUpdated: "9 December 2026",
   /** Legal name of the company that holds the Stripe account and takes the payment (confirmed 8 Dec 2026). */
   seller: "Creativity House Sdn Bhd",
   /** Its company registration number (SSM). */

@@ -6,6 +6,7 @@ import { ContactLine, Fill, LegalPage, legalMetadata } from "../LegalPage";
 export const metadata = legalMetadata(
   "Terms of registration",
   `The terms that apply when you register for the ${event.organiser} ${event.name} ${event.year}.`,
+  "/terms",
 );
 
 export default function TermsPage() {
@@ -26,10 +27,11 @@ export default function TermsPage() {
         <li>
           Prices are per seat in Malaysian ringgit ({tickets.currency}): early bird {tickets.currency} {tickets.tiers[0].amount}{" "}
           for bookings made by 24 December 2026, and standard {tickets.currency} {tickets.tiers[1].amount} from 25 December
-          2026. The price is fixed when you start checkout. <Fill todo="whether prices include SST" />
+          2026. The price is fixed when you start checkout, and the amount shown there is the total you pay.
         </li>
         <li>
-          One booking covers up to {tickets.maxSeats} seats. <Fill todo="group rate for 5 or more delegates, and the largest booking allowed" />
+          One booking covers up to {tickets.maxSeats} seats. For a group of 5 or more from one organisation, contact{" "}
+          {event.organiser} at <a href="mailto:support@gaicc.org">support@gaicc.org</a> about the group rate.
         </li>
         <li>
           GAICC&rsquo;s member rate is booked on{" "}
