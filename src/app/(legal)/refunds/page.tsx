@@ -6,6 +6,7 @@ import { ContactLine, LegalPage, legalMetadata } from "../LegalPage";
 export const metadata = legalMetadata(
   "Refund policy",
   `Cancellations, refunds and ticket transfers for the ${event.organiser} ${event.name} ${event.year}.`,
+  "/refunds",
 );
 
 // These rules follow GAICC's own conference terms (hub.gaicc.org/events/ai-governance-conference/terms),

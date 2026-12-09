@@ -4,10 +4,12 @@ import { event } from "@/content/event";
 import { legal } from "@/content/legal";
 
 /** Page metadata for a policy page; kept out of search results while the wording is still a draft. */
-export function legalMetadata(title: string, description: string): Metadata {
+/** `path` is the page's own address ("/terms"), so its canonical isn't the event page inherited from the root layout. */
+export function legalMetadata(title: string, description: string, path: string): Metadata {
   return {
     title: `${title} · ${event.organiser} ${event.name} ${event.year}`,
     description,
+    alternates: { canonical: path },
     robots: legal.draft ? { index: false } : undefined,
   };
 }

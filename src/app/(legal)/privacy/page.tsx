@@ -7,6 +7,7 @@ import { ContactLine, Fill, LegalPage, legalMetadata } from "../LegalPage";
 export const metadata = legalMetadata(
   "Privacy policy",
   `How your registration details for the ${event.organiser} ${event.name} ${event.year} are collected, used and shared.`,
+  "/privacy",
 );
 
 export default function PrivacyPage() {
