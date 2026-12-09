@@ -52,23 +52,52 @@ export function isGhlConfigured(): boolean {
   return config() !== null;
 }
 
-async function call<T>(cfg: Config, path: string, body: unknown): Promise<T> {
+/** A GHL API error, with the parsed body so callers can react to specific refusals. */
+export class GhlError extends Error {
+  constructor(
+    readonly path: string,
+    readonly status: number,
+    readonly body: { message?: string } | null,
+    detail: string,
+  ) {
+    super(`GoHighLevel ${path} failed: ${status} ${detail}`);
+  }
+}
+
+async function request<T>(cfg: Config, method: "GET" | "POST" | "PUT", path: string, body?: unknown): Promise<T> {
   const res = await fetch(`${BASE}${path}`, {
-    method: "POST",
+    method,
     headers: {
       Authorization: `Bearer ${cfg.token}`,
       Version: VERSION,
       Accept: "application/json",
-      "Content-Type": "application/json",
+      ...(body === undefined ? {} : { "Content-Type": "application/json" }),
     },
-    body: JSON.stringify(body),
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     signal: AbortSignal.timeout(15_000),
   });
   if (!res.ok) {
-    const detail = (await res.text()).slice(0, 300);
-    throw new Error(`GoHighLevel ${path} failed: ${res.status} ${detail}`);
+    const text = await res.text();
+    let parsed: GhlError["body"] = null;
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      // not JSON; keep the text for the log
+    }
+    throw new GhlError(path, res.status, parsed, text.slice(0, 300));
   }
   return (await res.json()) as T;
+}
+
+const call = <T,>(cfg: Config, path: string, body: unknown) => request<T>(cfg, "POST", path, body);
+
+/**
+ * A 400 on a create or update that included a phone. GHL documents that a phone
+ * already on another contact fails with 400 and saves nothing, but not the error
+ * body, so any 400 is treated as "retry without the phone".
+ */
+function isBadRequest(err: unknown): boolean {
+  return err instanceof GhlError && err.status === 400;
 }
 
 function splitName(name: string) {
@@ -76,20 +105,64 @@ function splitName(name: string) {
   return parts.length > 1 ? { firstName: parts.slice(0, -1).join(" "), lastName: parts.at(-1)! } : { firstName: name, lastName: "" };
 }
 
+/**
+ * Finds the contact by email only, then updates it or creates a new one.
+ *
+ * Not /contacts/upsert: in this account it also matches on phone, so a booking
+ * whose phone belonged to someone else overwrote that person's name and email,
+ * and colleagues sharing an office number collapsed into one contact.
+ * If GHL refuses the phone (it rejects a number another contact already has),
+ * the contact is saved without it and the number goes into a note, so no other
+ * record is touched.
+ */
 async function upsertContact(cfg: Config, c: ContactInput): Promise<string> {
-  const { contact } = await call<{ contact: { id: string } }>(cfg, "/contacts/upsert", {
-    locationId: cfg.locationId,
+  const fields = {
     name: c.name,
     ...splitName(c.name),
     email: c.email,
-    ...(c.phone ? { phone: c.phone } : {}),
     ...(c.companyName ? { companyName: c.companyName } : {}),
-    source: "GAICC conference website",
-  });
-  // Added separately: on an existing contact, tags sent with the upsert would
-  // replace the ones GHL already has.
-  await call(cfg, `/contacts/${contact.id}/tags`, { tags: c.tags });
-  return contact.id;
+  };
+  const phone = c.phone ? { phone: c.phone } : {};
+
+  const q = new URLSearchParams({ locationId: cfg.locationId, email: c.email });
+  const found = await request<{ contact: { id: string } | null }>(cfg, "GET", `/contacts/search/duplicate?${q}`);
+  const existingId = found.contact?.id;
+
+  let id: string;
+  let phoneSkipped = false;
+  if (existingId) {
+    id = existingId;
+    try {
+      await request(cfg, "PUT", `/contacts/${id}`, { ...fields, ...phone });
+    } catch (err) {
+      if (!c.phone || !isBadRequest(err)) throw err;
+      await request(cfg, "PUT", `/contacts/${id}`, fields);
+      phoneSkipped = true;
+    }
+  } else {
+    const create = (body: object) =>
+      call<{ contact: { id: string } }>(cfg, "/contacts/", {
+        locationId: cfg.locationId,
+        source: "GAICC conference website",
+        ...body,
+      });
+    try {
+      id = (await create({ ...fields, ...phone })).contact.id;
+    } catch (err) {
+      if (!c.phone || !isBadRequest(err)) throw err;
+      id = (await create(fields)).contact.id;
+      phoneSkipped = true;
+    }
+  }
+
+  if (phoneSkipped) {
+    await call(cfg, `/contacts/${id}/notes`, {
+      body: `Phone: ${c.phone}\n(Not saved on the contact: GoHighLevel refused it, usually because another contact already has this number.)`,
+    });
+  }
+  // Added separately so a returning contact keeps the tags it already has.
+  await call(cfg, `/contacts/${id}/tags`, { tags: c.tags });
+  return id;
 }
 
 /** Sends a registration to GoHighLevel. Throws if any call fails, so the caller can retry. */
