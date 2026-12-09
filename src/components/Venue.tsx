@@ -1,5 +1,6 @@
 import { venue } from "@/content/event";
 import { ExternalLink } from "./ExternalLink";
+import { ArrowUpRightIcon, PinIcon } from "./Icons";
 import { VenueGallery } from "./VenueGallery";
 
 export function Venue() {
@@ -19,7 +20,9 @@ export function Venue() {
           </address>
           <p className="body">{venue.description}</p>
           <ExternalLink className="btn btn-secondary" href={venue.mapsUrl}>
+            <PinIcon />
             Get directions
+            <ArrowUpRightIcon />
           </ExternalLink>
         </div>
         <div className="getting">

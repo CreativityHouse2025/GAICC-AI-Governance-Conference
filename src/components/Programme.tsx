@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { event, programme, speakers } from "@/content/event";
+import { PersonIcon } from "./Icons";
 import { SectionHead } from "./SectionHead";
 
 /** "2027-01-24T08:30:00+08:00" + "09:30" -> "2027-01-24T09:30:00+08:00" for <time dateTime>. */
@@ -50,7 +51,16 @@ export function Programme() {
                   </p>
                 ) : null}
               </div>
-              {s.faces ? <Faces names={s.faces} /> : null}
+              {s.faces ? (
+                <Faces names={s.faces} />
+              ) : s.who && s.variant !== "break" ? (
+                // Speaker still to be announced: a neutral placeholder keeps the column even.
+                <ul className="faces" aria-hidden="true">
+                  <li className="tba">
+                    <PersonIcon />
+                  </li>
+                </ul>
+              ) : null}
             </li>
           ))}
         </ol>
