@@ -4,6 +4,7 @@ import { REGISTER_URL, event, footerLinks } from "@/content/event";
 import { legalLinks } from "@/content/legal";
 import { EarlyBird } from "./EarlyBird";
 import { ExternalLink } from "./ExternalLink";
+import { withBase } from "@/lib/base-path";
 
 /** Final call to action and the footer, on one dark band. */
 export function Closing() {
@@ -24,7 +25,7 @@ export function Closing() {
         <div className="wrap foot">
           <div className="ch-card foot-logo">
             <Image
-              src="/images/creativity-house-lockup-on-dark.png"
+              src={withBase("/images/creativity-house-lockup-on-dark.png")}
               alt="Creativity House"
               width={474}
               height={195}

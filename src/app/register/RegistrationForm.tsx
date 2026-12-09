@@ -8,6 +8,7 @@ import { validateHrd, validatePay, type FieldErrors } from "@/lib/registration/v
 import { useNow } from "@/lib/use-now";
 import { startCheckout, submitHrd, type SubmitResult } from "./actions";
 import { DRAFT_KEY } from "./ClearDraft";
+import { withBase } from "@/lib/base-path";
 
 type Route = "pay" | "hrd";
 type Contact = { name: string; email: string; phone: string };
@@ -586,15 +587,15 @@ function PolicyLinks() {
   return (
     <p className="reg-fine reg-policies">
       By registering you agree to the{" "}
-      <a href="/terms" target="_blank" rel="noopener">
+      <a href={withBase("/terms")} target="_blank" rel="noopener">
         terms
       </a>
       ,{" "}
-      <a href="/refunds" target="_blank" rel="noopener">
+      <a href={withBase("/refunds")} target="_blank" rel="noopener">
         refund policy
       </a>{" "}
       and{" "}
-      <a href="/privacy" target="_blank" rel="noopener">
+      <a href={withBase("/privacy")} target="_blank" rel="noopener">
         privacy policy
       </a>
       <span className="sr-only"> (links open in a new tab)</span>.

@@ -4,12 +4,13 @@ import { REGISTER_URL, event, venue } from "@/content/event";
 import { Countdown } from "./Countdown";
 import { EarlyBird } from "./EarlyBird";
 import { ArrowRightIcon, BadgeCheckIcon, CalendarIcon, ClockIcon, PinIcon, PlayIcon } from "./Icons";
+import { withBase } from "@/lib/base-path";
 
 export function Hero() {
   return (
     <section id="top" className="hero dark" aria-labelledby="hero-title">
       <div className="hero-bg" aria-hidden="true">
-        <Image src="/images/klcc-night.jpg" alt="" fill sizes="100vw" preload />
+        <Image src={withBase("/images/klcc-night.jpg")} alt="" fill sizes="100vw" preload />
       </div>
       <div className="wrap">
         <div className="hero-body">

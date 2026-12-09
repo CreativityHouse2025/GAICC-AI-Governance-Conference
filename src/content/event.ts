@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 /**
  * All event content lives here. Edit this file to change copy, the programme,
  * speakers or links; the components only handle layout.
@@ -71,14 +72,14 @@ export const venue = {
   mapEmbedUrl: "https://www.google.com/maps?q=The+Majestic+Hotel+Kuala+Lumpur,+5+Jalan+Sultan+Hishamuddin&z=16&output=embed",
   /** Venue photos for the gallery; the first one shows large. */
   photos: [
-    { src: "/images/venue/ballroom.jpg", caption: "Grand ballroom", alt: "Ballroom set with round tables, gold chairs and crystal chandeliers" },
-    { src: "/images/venue/lobby.webp", caption: "Hotel lobby", alt: "Circular marble lobby under a domed chandelier" },
-    { src: "/images/venue/orchid-conservatory.webp", caption: "Orchid Conservatory", alt: "Glasshouse dining room lined with orchids and hanging lanterns" },
-    { src: "/images/venue/lobby-evening.webp", caption: "Lobby in the evening", alt: "Lobby atrium lit in blue and gold with Union Jack banners" },
-    { src: "/images/venue/railway-station-view.webp", caption: "Opposite the old KL railway station", alt: "View over Kuala Lumpur's historic railway station and the city skyline" },
-    { src: "/images/venue/ballroom-conference.jpg", caption: "Ballroom in conference layout", alt: "Ballroom with banquet tables facing a stage and large screen" },
-    { src: "/images/venue/terrace.jpg", caption: "Rooftop terrace", alt: "Evening rooftop pavilion with cocktail tables and a city view" },
-    { src: "/images/venue/pool.jpg", caption: "Pool & spa", alt: "Colonial-style spa building beside a pool at dusk" },
+    { src: withBase("/images/venue/ballroom.jpg"), caption: "Grand ballroom", alt: "Ballroom set with round tables, gold chairs and crystal chandeliers" },
+    { src: withBase("/images/venue/lobby.webp"), caption: "Hotel lobby", alt: "Circular marble lobby under a domed chandelier" },
+    { src: withBase("/images/venue/orchid-conservatory.webp"), caption: "Orchid Conservatory", alt: "Glasshouse dining room lined with orchids and hanging lanterns" },
+    { src: withBase("/images/venue/lobby-evening.webp"), caption: "Lobby in the evening", alt: "Lobby atrium lit in blue and gold with Union Jack banners" },
+    { src: withBase("/images/venue/railway-station-view.webp"), caption: "Opposite the old KL railway station", alt: "View over Kuala Lumpur's historic railway station and the city skyline" },
+    { src: withBase("/images/venue/ballroom-conference.jpg"), caption: "Ballroom in conference layout", alt: "Ballroom with banquet tables facing a stage and large screen" },
+    { src: withBase("/images/venue/terrace.jpg"), caption: "Rooftop terrace", alt: "Evening rooftop pavilion with cocktail tables and a city view" },
+    { src: withBase("/images/venue/pool.jpg"), caption: "Pool & spa", alt: "Colonial-style spa building beside a pool at dusk" },
   ],
   gettingThere: [
     { label: "From KLIA", text: "About 58 km, roughly an hour by car. The hotel offers airport transfers on request." },
@@ -146,7 +147,7 @@ export type Speaker = {
   session: string;
   role: string;
   org: string;
-  /** Path under /public, e.g. "/images/speakers/talaat.jpg". Initials show until set. */
+  /** File under /public, wrapped in withBase(), e.g. withBase("/images/speakers/talaat.jpg"). Initials show until set. */
   photo?: string;
   /** Low-resolution source: show as a smaller round portrait instead of filling the card. */
   photoRound?: boolean;
@@ -156,20 +157,20 @@ export type Speaker = {
 };
 
 export const speakers: Speaker[] = [
-  { name: "Dr. Latha Karthigaa Murugesan", initials: "LM", session: "Keynote 01 · 09:30", role: "Director & Head of AI Governance", org: "Global AI Certification Council (GAICC)", photo: "/images/speakers/latha-karthigaa.png", linkedin: "https://www.linkedin.com/in/lathakarthigaa/" },
-  { name: "Sam Majid", initials: "SM", session: "Keynote 02 · 10:00", role: "Former CEO", org: "National AI Office, Malaysia", photo: "/images/speakers/sam-majid.jpg", linkedin: "https://www.linkedin.com/in/sammajid/" },
-  { name: "Darmain Segaran", initials: "DS", session: "Keynote 03 · 12:00", role: "Policy Manager", org: "National AI Office Malaysia (NAIO)", photo: "/images/speakers/darmain-segaran.jpg", linkedin: "https://www.linkedin.com/in/darmain-segaran/" },
-  { name: "Effendy Zulkifly, MBA", initials: "EZ", session: "Keynote 05 · 14:00", role: "Founder", org: "Centre for AI, Blockchain & Advanced Research", photo: "/images/speakers/effendy-zulkifly.png", linkedin: "https://www.linkedin.com/in/effendyzulkifly/" },
-  { name: "Dr. Selvakumar Manickam", initials: "SM", session: "Keynote 06 · 15:00 (provisional)", role: "Director, CYRES", org: "Universiti Sains Malaysia", photo: "/images/speakers/selvakumar-manickam.png", linkedin: "https://www.linkedin.com/in/selvakumarmanickam/" },
-  { name: "Ts. Dr. Tay Hui Chong", initials: "TC", session: "Speaker session · 15:30", role: "AI Risk Advisory", org: "Malaysia CIO Network (MCION)", photo: "/images/speakers/tay-hui-chong.jpg", linkedin: "https://www.linkedin.com/in/ts-dr-tay-hui-chong-risk-leader-ai-crisc-cbcp-fmva-esg-a6abbb94/" },
-  { name: "Priya Pubalan", initials: "PP", session: "Workshop · 16:00", role: "Workshop Facilitator", org: "Govern365.ai workshop", photo: "/images/speakers/priya-pubalan.png", linkedin: "https://www.linkedin.com/in/priya-pubalan/" },
-  { name: "Talaat Alawadhi", initials: "TA", session: "Panel · 11:00", role: "Founder & CEO", org: "Creativity House", ours: true, photo: "/images/speakers/talaat-alawadhi.jpg", linkedin: "https://www.linkedin.com/in/talaat-alawadhi-%D8%B7%D9%84%D8%B9%D8%AA-%D8%A7%D9%84%D8%B9%D9%88%D8%A7%D8%B6%D9%8A/" },
-  { name: "Dato Dr Amirudin Abdul Wahab", initials: "AW", session: "Panel · 11:00", role: "Former CEO", org: "CyberSecurity Malaysia", photo: "/images/speakers/amirudin-abdul-wahab.png", linkedin: "https://www.linkedin.com/in/dato-dr-amirudin-abdul-wahab-9270ba127/" },
-  { name: "William Song", initials: "WS", session: "Panel · 11:00", role: "CEO & CISO", org: "Defendian Global Sdn Bhd", photo: "/images/speakers/william-song.png", linkedin: "https://www.linkedin.com/in/william-song-21b16142/" },
-  { name: "Adj. Prof. Murugason R. Thangaratnam", initials: "MT", session: "Panel · 11:00", role: "Cyber Defence & Intelligence Lead", org: "Equanimity Group · UNIMY", photo: "/images/speakers/murugason-thangaratnam.png", linkedin: "https://www.linkedin.com/in/adj-professor-murugason-r-thangaratnam-a355b834/" },
-  { name: "Hong H. Ong", initials: "HO", session: "Panel · 11:00", role: "Executive Technology Leader", org: "Labuan Financial Services Authority", photo: "/images/speakers/hong-ong.jpg", linkedin: "https://www.linkedin.com/in/hongong/" },
-  { name: "Zaara Goraya", initials: "ZG", session: "Panel moderator · 11:00", role: "Founder & CEO", org: "LFAI Academy", photo: "/images/speakers/zaara-goraya.png", linkedin: "https://www.linkedin.com/in/zaaragoraya/" },
-  { name: "Nur Isnatasha Ismail Shah, PMP", initials: "NS", session: "Opening & closing", role: "Head of Business Operations", org: "Auto Selection Malaysia", photo: "/images/speakers/nur-isnatasha.png", linkedin: "https://www.linkedin.com/in/nur-isnatasha-ismail-shah/" },
+  { name: "Dr. Latha Karthigaa Murugesan", initials: "LM", session: "Keynote 01 · 09:30", role: "Director & Head of AI Governance", org: "Global AI Certification Council (GAICC)", photo: withBase("/images/speakers/latha-karthigaa.png"), linkedin: "https://www.linkedin.com/in/lathakarthigaa/" },
+  { name: "Sam Majid", initials: "SM", session: "Keynote 02 · 10:00", role: "Former CEO", org: "National AI Office, Malaysia", photo: withBase("/images/speakers/sam-majid.jpg"), linkedin: "https://www.linkedin.com/in/sammajid/" },
+  { name: "Darmain Segaran", initials: "DS", session: "Keynote 03 · 12:00", role: "Policy Manager", org: "National AI Office Malaysia (NAIO)", photo: withBase("/images/speakers/darmain-segaran.jpg"), linkedin: "https://www.linkedin.com/in/darmain-segaran/" },
+  { name: "Effendy Zulkifly, MBA", initials: "EZ", session: "Keynote 05 · 14:00", role: "Founder", org: "Centre for AI, Blockchain & Advanced Research", photo: withBase("/images/speakers/effendy-zulkifly.png"), linkedin: "https://www.linkedin.com/in/effendyzulkifly/" },
+  { name: "Dr. Selvakumar Manickam", initials: "SM", session: "Keynote 06 · 15:00 (provisional)", role: "Director, CYRES", org: "Universiti Sains Malaysia", photo: withBase("/images/speakers/selvakumar-manickam.png"), linkedin: "https://www.linkedin.com/in/selvakumarmanickam/" },
+  { name: "Ts. Dr. Tay Hui Chong", initials: "TC", session: "Speaker session · 15:30", role: "AI Risk Advisory", org: "Malaysia CIO Network (MCION)", photo: withBase("/images/speakers/tay-hui-chong.jpg"), linkedin: "https://www.linkedin.com/in/ts-dr-tay-hui-chong-risk-leader-ai-crisc-cbcp-fmva-esg-a6abbb94/" },
+  { name: "Priya Pubalan", initials: "PP", session: "Workshop · 16:00", role: "Workshop Facilitator", org: "Govern365.ai workshop", photo: withBase("/images/speakers/priya-pubalan.png"), linkedin: "https://www.linkedin.com/in/priya-pubalan/" },
+  { name: "Talaat Alawadhi", initials: "TA", session: "Panel · 11:00", role: "Founder & CEO", org: "Creativity House", ours: true, photo: withBase("/images/speakers/talaat-alawadhi.jpg"), linkedin: "https://www.linkedin.com/in/talaat-alawadhi-%D8%B7%D9%84%D8%B9%D8%AA-%D8%A7%D9%84%D8%B9%D9%88%D8%A7%D8%B6%D9%8A/" },
+  { name: "Dato Dr Amirudin Abdul Wahab", initials: "AW", session: "Panel · 11:00", role: "Former CEO", org: "CyberSecurity Malaysia", photo: withBase("/images/speakers/amirudin-abdul-wahab.png"), linkedin: "https://www.linkedin.com/in/dato-dr-amirudin-abdul-wahab-9270ba127/" },
+  { name: "William Song", initials: "WS", session: "Panel · 11:00", role: "CEO & CISO", org: "Defendian Global Sdn Bhd", photo: withBase("/images/speakers/william-song.png"), linkedin: "https://www.linkedin.com/in/william-song-21b16142/" },
+  { name: "Adj. Prof. Murugason R. Thangaratnam", initials: "MT", session: "Panel · 11:00", role: "Cyber Defence & Intelligence Lead", org: "Equanimity Group · UNIMY", photo: withBase("/images/speakers/murugason-thangaratnam.png"), linkedin: "https://www.linkedin.com/in/adj-professor-murugason-r-thangaratnam-a355b834/" },
+  { name: "Hong H. Ong", initials: "HO", session: "Panel · 11:00", role: "Executive Technology Leader", org: "Labuan Financial Services Authority", photo: withBase("/images/speakers/hong-ong.jpg"), linkedin: "https://www.linkedin.com/in/hongong/" },
+  { name: "Zaara Goraya", initials: "ZG", session: "Panel moderator · 11:00", role: "Founder & CEO", org: "LFAI Academy", photo: withBase("/images/speakers/zaara-goraya.png"), linkedin: "https://www.linkedin.com/in/zaaragoraya/" },
+  { name: "Nur Isnatasha Ismail Shah, PMP", initials: "NS", session: "Opening & closing", role: "Head of Business Operations", org: "Auto Selection Malaysia", photo: withBase("/images/speakers/nur-isnatasha.png"), linkedin: "https://www.linkedin.com/in/nur-isnatasha-ismail-shah/" },
 ];
 
 export const audience = [
@@ -199,7 +200,7 @@ export const GAICC_EVENT_URL = "https://hub.gaicc.org/events/ai-governance-confe
 export const CH_URL = "https://www.creativity-house.com/en";
 
 export const PARTNER_LOGO = {
-  src: "/images/gaicc-ai-governance-summit-2027.webp",
+  src: withBase("/images/gaicc-ai-governance-summit-2027.webp"),
   width: 460,
   height: 144,
   alt: "GAICC AI Governance Summit Malaysia 2027",

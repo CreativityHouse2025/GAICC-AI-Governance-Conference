@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PARTNER_LOGO, REGISTER_URL } from "@/content/event";
+import { withBase } from "@/lib/base-path";
 
 const LINKS = [
   { id: "conference", label: "Overview" },
@@ -62,7 +63,7 @@ export function SiteNav() {
           <span className="ch-card">
             <Image
               className="ch"
-              src="/images/creativity-house-lockup.png"
+              src={withBase("/images/creativity-house-lockup.png")}
               alt=""
               width={474}
               height={195}

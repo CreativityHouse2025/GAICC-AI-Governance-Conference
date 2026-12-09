@@ -1,16 +1,16 @@
+import { BASE_PATH } from "./base-path";
+
 /**
- * The public URL the site is deployed at, used for canonical links, Open Graph, the sitemap and the Stripe
- * return links. Set NEXT_PUBLIC_SITE_URL once the site has its own domain. Until then, on Vercel the
- * production address (or the branch preview address) is used. Note that Vercel reports the custom domain as
- * the production address as soon as it is added to the project, even before its DNS works. Stripe's return
- * links therefore use the visitor's own host instead (see returnOrigin in register/actions.ts).
+ * The public URL of the site, base path included (e.g. https://www.creativity-house.com/gaicc). Used for
+ * canonical links, Open Graph, the sitemap and structured data. Set NEXT_PUBLIC_SITE_URL to it once the main
+ * site forwards /gaicc here. Until then, on Vercel the project's own address is used.
+ * Stripe's return links don't use this: they follow the visitor's own host (returnOrigin in register/actions.ts).
  */
-function vercelUrl(): string | undefined {
-  const host =
-    process.env.VERCEL_ENV === "production"
-      ? process.env.VERCEL_PROJECT_PRODUCTION_URL
-      : process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL;
-  return host ? `https://${host}` : undefined;
+function vercelOrigin(): string | undefined {
+  // The deployment's own *.vercel.app address. (VERCEL_PROJECT_PRODUCTION_URL is avoided on purpose: it switches
+  // to a custom domain as soon as one is added to the project, even before that domain works.)
+  const host = process.env.VERCEL_ENV === "production" ? "gaicc-ai-governance-conference.vercel.app" : process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL;
+  return host ? `https://${host}${BASE_PATH}` : undefined;
 }
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || vercelUrl() || "http://localhost:3005").replace(/\/$/, "");
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || vercelOrigin() || `http://localhost:3005${BASE_PATH}`).replace(/\/$/, "");
