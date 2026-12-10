@@ -14,7 +14,7 @@ export function PageShell({ children }: { children: ReactNode }) {
         <div className="wrap nav-bar">
           <Link className="logos" href="/" aria-label={`Creativity House × ${event.organiser}, back to the event page`}>
             <span className="ch-card">
-              <Image className="ch" src={withBase("/images/creativity-house-lockup-on-dark.png")} alt="" width={474} height={195} sizes="140px" preload />
+              <Image className="ch" src={withBase("/images/creativity-house-logo-white.png")} alt="" width={600} height={243} sizes="140px" preload />
               <span className="ch-role">Media sponsorship</span>
             </span>
             <span className="x" aria-hidden="true">

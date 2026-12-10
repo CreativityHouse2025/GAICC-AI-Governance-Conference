@@ -63,10 +63,10 @@ export function SiteNav() {
           <span className="ch-card">
             <Image
               className="ch"
-              src={withBase("/images/creativity-house-lockup-on-dark.png")}
+              src={withBase("/images/creativity-house-logo-white.png")}
               alt=""
-              width={474}
-              height={195}
+              width={600}
+              height={243}
               sizes="140px"
               preload
             />
