@@ -77,6 +77,11 @@ export type HrdSheetRow = {
   "Data Sharing Consent": "Yes";
   "Consent Date": string;
   Notes: string;
+  /** Not columns in the sheet yet: the person who filled in the form (may differ from the HR contact). */
+  "Submitted By Full Name": string;
+  "Submitted By Email": string;
+  "Submitted By Phone": string;
+  "Submitted By Job Title": string;
 };
 
 export function hrdRows(id: string, r: HrdRegistration, submittedAt: Date): HrdSheetRow[] {
@@ -99,6 +104,10 @@ export function hrdRows(id: string, r: HrdRegistration, submittedAt: Date): HrdS
     "Data Sharing Consent": "Yes",
     "Consent Date": sheetDate(submittedAt),
     Notes: r.notes,
+    "Submitted By Full Name": r.registrant.name,
+    "Submitted By Email": r.registrant.email,
+    "Submitted By Phone": r.registrant.phone,
+    "Submitted By Job Title": r.registrant.jobTitle,
   }));
 }
 

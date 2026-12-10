@@ -139,6 +139,14 @@ export async function submitHrd(input: unknown): Promise<SubmitResult> {
       label: `HRD Corp registration ${id}`,
       contacts: [
         { name: r.hr.name, email: r.hr.email, phone: r.hr.phone, companyName: r.company.legalName, tags: [TAGS.event, TAGS.hrd], note },
+        {
+          name: r.registrant.name,
+          email: r.registrant.email,
+          phone: r.registrant.phone,
+          companyName: r.company.legalName,
+          tags: [TAGS.event, TAGS.hrd],
+          note,
+        },
         ...r.participants.map((p) => ({
           name: p.name,
           email: p.email,
