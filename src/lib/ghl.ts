@@ -165,6 +165,19 @@ async function upsertContact(cfg: Config, c: ContactInput): Promise<string> {
   return id;
 }
 
+/**
+ * GHL's "Google Sheets: create row" writes values as if typed into the sheet, so
+ * a value starting with "=", "+", "-" or "@" is read as a formula: "+60123456789"
+ * lost its "+", "+60 12…" became #ERROR!, and form text such as "=IMPORTXML(…)"
+ * would run in the sheet. A leading apostrophe makes Sheets store the text as-is
+ * (the apostrophe is not shown). Numbers are left alone.
+ */
+export function sheetSafe(row: Record<string, string | number>): Record<string, string | number> {
+  return Object.fromEntries(
+    Object.entries(row).map(([k, v]) => [k, typeof v === "string" && /^[=+\-@\t\r]/.test(v) ? `'${v}` : v]),
+  );
+}
+
 /** Sends a registration to GoHighLevel. Throws if any call fails, so the caller can retry. */
 export async function syncToGhl(sync: Sync): Promise<void> {
   const cfg = config();
@@ -194,7 +207,7 @@ export async function syncToGhl(sync: Sync): Promise<void> {
       const res = await fetch(cfg.webhookUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(row),
+        body: JSON.stringify(sheetSafe(row)),
         signal: AbortSignal.timeout(15_000),
       });
       if (!res.ok) throw new Error(`GoHighLevel inbound webhook failed: ${res.status}`);
