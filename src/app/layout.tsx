@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Lexend_Exa, Montserrat, Outfit } from "next/font/google";
+import { GoogleTagManager, GoogleTagManagerNoScript } from "@/components/GoogleTagManager";
 import { event, venue } from "@/content/event";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -56,7 +57,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable} ${lexendExa.variable} ${montserrat.variable}`}>
-      <body>{children}</body>
+      <body>
+        <GoogleTagManagerNoScript />
+        {children}
+        <GoogleTagManager />
+      </body>
     </html>
   );
 }

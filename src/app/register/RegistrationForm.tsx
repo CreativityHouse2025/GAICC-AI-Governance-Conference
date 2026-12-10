@@ -9,6 +9,7 @@ import { useNow } from "@/lib/use-now";
 import { startCheckout, submitHrd, type SubmitResult } from "./actions";
 import { DRAFT_KEY } from "./ClearDraft";
 import { withBase } from "@/lib/base-path";
+import { GAICC_CONTENT_CATEGORY, GAICC_CONTENT_NAME, GAICC_ITEM_ID, pushAndRedirect } from "@/lib/tracking";
 
 type Route = "pay" | "hrd";
 type Contact = { name: string; email: string; phone: string };
@@ -185,7 +186,55 @@ export function RegistrationForm() {
       const result: SubmitResult = draft.route === "pay" ? await startCheckout(body) : await submitHrd(body);
       if (result.ok) {
         setLeaving(true);
-        window.location.assign(result.url);
+        if (draft.route === "pay") {
+          const unitPrice = tier?.amount ?? 0;
+          const value = unitPrice * seats;
+          pushAndRedirect(
+            "begin_checkout",
+            {
+              content_name: GAICC_CONTENT_NAME,
+              content_category: GAICC_CONTENT_CATEGORY,
+              value,
+              currency: tickets.currency,
+              num_items: seats,
+              ecommerce: {
+                value,
+                currency: tickets.currency,
+                items: [
+                  {
+                    item_id: GAICC_ITEM_ID,
+                    item_name: GAICC_CONTENT_NAME,
+                    price: unitPrice,
+                    quantity: seats,
+                  },
+                ],
+              },
+            },
+            {
+              email: draft.payer.email,
+              phone: draft.payer.phone,
+              name: draft.payer.name,
+            },
+            result.url,
+          );
+        } else {
+          const numItems = "participants" in payload ? payload.participants.length : 1;
+          pushAndRedirect(
+            "Lead",
+            {
+              content_name: GAICC_CONTENT_NAME,
+              content_category: GAICC_CONTENT_CATEGORY,
+              lead_type: "hrd_corp_claim",
+              num_items: numItems,
+            },
+            {
+              email: draft.me.email,
+              phone: draft.me.phone,
+              name: draft.me.name,
+            },
+            result.url,
+          );
+        }
       } else {
         showErrors(result.errors ?? {}, result.message);
       }

@@ -5,6 +5,7 @@ import { event, venue } from "@/content/event";
 import { formatMoney } from "@/lib/registration/pricing";
 import { getStripe } from "@/lib/stripe";
 import { ClearDraft } from "../ClearDraft";
+import { TrackPurchase } from "./TrackPurchase";
 
 export const metadata: Metadata = {
   title: `Payment received · ${event.organiser} ${event.name} ${event.year}`,
@@ -49,6 +50,20 @@ async function Receipt({ searchParams }: Pick<PageProps<"/register/success">, "s
   return (
     <div className="reg-card reg-done-card">
       <ClearDraft />
+      {paid ? (
+        <TrackPurchase
+          sessionId={session.id}
+          value={(session.amount_total ?? 0) / 100}
+          currency={(session.currency ?? "myr").toUpperCase()}
+          seats={seats}
+          userData={{
+            email: session.customer_details?.email || meta.payer_email || "",
+            phone: session.customer_details?.phone || meta.payer_phone || "",
+            country: session.customer_details?.address?.country || "",
+            name: session.customer_details?.name || meta.payer_name || "",
+          }}
+        />
+      ) : null}
       <p className="label">{paid ? "Payment received" : "Payment processing"}</p>
       <h1>{paid ? "You're registered" : "Almost there"}</h1>
       <p>
