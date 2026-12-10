@@ -31,6 +31,8 @@ export type HrdRegistration = {
   route: "hrd";
   company: { legalName: string; regNo: string };
   hrdRegistered: HrdRegistered;
+  /** The person filling in the form. They may also be the HR contact and may attend. */
+  registrant: PersonWithPhone & { jobTitle: string };
   hr: PersonWithPhone;
   registrationFor: HrdRegistrationFor;
   participants: PersonWithPhone[];
@@ -160,6 +162,7 @@ export function validateHrd(input: unknown): ValidationResult<HrdRegistration> {
   const v = obj(input);
   const c = new Checker();
   const company = obj(v.company);
+  const registrant = obj(v.registrant);
   const hr = obj(v.hr);
 
   const data: HrdRegistration = {
@@ -169,6 +172,12 @@ export function validateHrd(input: unknown): ValidationResult<HrdRegistration> {
       regNo: text(company.regNo, 40),
     },
     hrdRegistered: c.choice("hrdRegistered", v.hrdRegistered, HRD_REGISTERED, "Tell us if the company is registered with HRD Corp."),
+    registrant: {
+      name: c.required("registrant.name", text(registrant.name), "your full name"),
+      email: c.email("registrant.email", registrant.email),
+      phone: c.phone("registrant.phone", registrant.phone),
+      jobTitle: c.required("registrant.jobTitle", text(registrant.jobTitle), "your job title"),
+    },
     hr: {
       name: c.required("hr.name", text(hr.name), "the HR contact's full name"),
       email: c.email("hr.email", hr.email),

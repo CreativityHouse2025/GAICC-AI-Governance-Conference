@@ -25,9 +25,13 @@ type Draft = {
   payConsent: boolean;
   company: { legalName: string; regNo: string };
   hrdRegistered: string;
+  /** The person filling in the HRD form. */
+  me: Contact & { jobTitle: string };
+  /** The person filling in the form is also the HR contact: `hr` is then ignored. */
+  meIsHr: boolean;
   hr: Contact;
   registrationFor: string;
-  /** Colleagues attending. The HR contact is added in front when they attend too. */
+  /** Colleagues attending. The person filling in the form is added in front when they attend too. */
   colleagues: Contact[];
   notes: string;
   hrdConsent: boolean;
@@ -44,6 +48,8 @@ const initialDraft: Draft = {
   payConsent: false,
   company: { legalName: "", regNo: "" },
   hrdRegistered: "",
+  me: { ...emptyContact, jobTitle: "" },
+  meIsHr: false,
   hr: { ...emptyContact },
   registrationFor: "",
   colleagues: [{ ...emptyContact }],
@@ -85,7 +91,8 @@ function payPayload(d: Draft) {
   };
 }
 
-const hrAttends = (d: Draft) => d.registrationFor === "Self" || d.registrationFor === "Both";
+const meAttends = (d: Draft) => d.registrationFor === "Self" || d.registrationFor === "Both";
+const meContact = (d: Draft): Contact => ({ name: d.me.name, email: d.me.email, phone: d.me.phone });
 const colleaguesAttend = (d: Draft) => d.registrationFor === "Other Employees" || d.registrationFor === "Both";
 
 /** What the server receives for an HRD Corp registration. */
@@ -93,17 +100,18 @@ function hrdPayload(d: Draft) {
   return {
     company: d.company,
     hrdRegistered: d.hrdRegistered,
-    hr: d.hr,
+    registrant: d.me,
+    hr: d.meIsHr ? meContact(d) : d.hr,
     registrationFor: d.registrationFor,
-    participants: [...(hrAttends(d) ? [d.hr] : []), ...(colleaguesAttend(d) ? d.colleagues : [])],
+    participants: [...(meAttends(d) ? [meContact(d)] : []), ...(colleaguesAttend(d) ? d.colleagues : [])],
     notes: d.notes,
     consent: d.hrdConsent,
   };
 }
 
-/** Error paths for colleagues are numbered after the HR contact when they attend; map them back. */
+/** Error paths for colleagues are numbered after the person filling in the form when they attend; map them back. */
 function colleagueErrorPath(d: Draft, i: number, field: string) {
-  return `participants.${i + (hrAttends(d) ? 1 : 0)}.${field}`;
+  return `participants.${i + (meAttends(d) ? 1 : 0)}.${field}`;
 }
 
 export function RegistrationForm() {
@@ -149,7 +157,7 @@ export function RegistrationForm() {
   }
 
   function setColleagues(n: number) {
-    const max = tickets.maxHrdParticipants - (hrAttends(draft) ? 1 : 0);
+    const max = tickets.maxHrdParticipants - (meAttends(draft) ? 1 : 0);
     const clamped = Math.min(max, Math.max(1, n));
     update((d) => ({ ...d, colleagues: resize(d.colleagues, clamped, { ...emptyContact }) }));
   }
@@ -318,38 +326,56 @@ export function RegistrationForm() {
 
             <fieldset className="reg-card">
               <legend className="reg-step">
-                <span>3</span> HR contact
+                <span>3</span> Your details
               </legend>
-              <p className="reg-help">The person {HRD_PROGRAMME.provider.replace(" Sdn. Bhd.", "")} should contact about the claim.</p>
               <div className="reg-fields">
-                <TextField label="Full name" path="hr.name" autoComplete="name" value={draft.hr.name} error={err("hr.name")} onChange={(v) => update((d) => ({ ...d, hr: { ...d.hr, name: v } }))} />
-                <TextField label="Work email" path="hr.email" type="email" autoComplete="email" value={draft.hr.email} error={err("hr.email")} onChange={(v) => update((d) => ({ ...d, hr: { ...d.hr, email: v } }))} />
-                <TextField label="Phone" path="hr.phone" type="tel" autoComplete="tel" value={draft.hr.phone} error={err("hr.phone")} hint="Malaysian numbers can start with 0." onChange={(v) => update((d) => ({ ...d, hr: { ...d.hr, phone: v } }))} />
+                <TextField label="Full name" path="registrant.name" autoComplete="name" value={draft.me.name} error={err("registrant.name")} onChange={(v) => update((d) => ({ ...d, me: { ...d.me, name: v } }))} />
+                <TextField label="Work email" path="registrant.email" type="email" autoComplete="email" value={draft.me.email} error={err("registrant.email")} hint="We confirm the registration here." onChange={(v) => update((d) => ({ ...d, me: { ...d.me, email: v } }))} />
+                <TextField label="Phone" path="registrant.phone" type="tel" autoComplete="tel" value={draft.me.phone} error={err("registrant.phone")} hint="Malaysian numbers can start with 0." onChange={(v) => update((d) => ({ ...d, me: { ...d.me, phone: v } }))} />
+                <TextField label="Job title" path="registrant.jobTitle" autoComplete="organization-title" value={draft.me.jobTitle} error={err("registrant.jobTitle")} onChange={(v) => update((d) => ({ ...d, me: { ...d.me, jobTitle: v } }))} />
               </div>
             </fieldset>
 
             <fieldset className="reg-card">
               <legend className="reg-step">
-                <span>4</span> Participants
+                <span>4</span> HR contact
+              </legend>
+              <p className="reg-help">The person {HRD_PROGRAMME.provider.replace(" Sdn. Bhd.", "")} should contact about the claim.</p>
+              <label className="reg-check">
+                <input type="checkbox" checked={draft.meIsHr} onChange={(e) => update((d) => ({ ...d, meIsHr: e.target.checked }))} />
+                <span>I&rsquo;m the HR contact</span>
+              </label>
+              {draft.meIsHr ? null : (
+                <div className="reg-fields">
+                  <TextField label="Full name" path="hr.name" value={draft.hr.name} error={err("hr.name")} onChange={(v) => update((d) => ({ ...d, hr: { ...d.hr, name: v } }))} />
+                  <TextField label="Work email" path="hr.email" type="email" value={draft.hr.email} error={err("hr.email")} onChange={(v) => update((d) => ({ ...d, hr: { ...d.hr, email: v } }))} />
+                  <TextField label="Phone" path="hr.phone" type="tel" value={draft.hr.phone} error={err("hr.phone")} hint="Malaysian numbers can start with 0." onChange={(v) => update((d) => ({ ...d, hr: { ...d.hr, phone: v } }))} />
+                </div>
+              )}
+            </fieldset>
+
+            <fieldset className="reg-card">
+              <legend className="reg-step">
+                <span>5</span> Participants
               </legend>
               <Segmented name="registrationFor" label="Who is attending?" options={HRD_REGISTRATION_FOR} labels={{ Self: "Only me", "Other Employees": "Other employees", Both: "Me and others" }} value={draft.registrationFor} error={err("registrationFor")} onChange={(v) => update((d) => ({ ...d, registrationFor: v }))} />
               {err("participants") ? <p className="reg-error">{err("participants")}</p> : null}
               {draft.registrationFor ? (
                 <>
                   {colleaguesAttend(draft) ? (
-                    <Stepper label={draft.registrationFor === "Both" ? "Other employees attending" : "Employees attending"} value={draft.colleagues.length} min={1} max={tickets.maxHrdParticipants - (hrAttends(draft) ? 1 : 0)} onChange={setColleagues} />
+                    <Stepper label={draft.registrationFor === "Both" ? "Other employees attending" : "Employees attending"} value={draft.colleagues.length} min={1} max={tickets.maxHrdParticipants - (meAttends(draft) ? 1 : 0)} onChange={setColleagues} />
                   ) : null}
                   <ol className="reg-people">
-                    {hrAttends(draft) ? (
+                    {meAttends(draft) ? (
                       <li className="reg-person is-payer">
                         <span className="reg-seat">Participant 1</span>
-                        <span>{draft.hr.name || "You (the HR contact)"}{draft.hr.email ? ` · ${draft.hr.email}` : ""}</span>
+                        <span>{draft.me.name || "You"}{draft.me.email ? ` · ${draft.me.email}` : ""}</span>
                       </li>
                     ) : null}
                     {colleaguesAttend(draft)
                       ? draft.colleagues.map((p, i) => (
                           <li key={i} className="reg-person">
-                            <span className="reg-seat">Participant {i + 1 + (hrAttends(draft) ? 1 : 0)}</span>
+                            <span className="reg-seat">Participant {i + 1 + (meAttends(draft) ? 1 : 0)}</span>
                             <div className="reg-fields three">
                               <TextField label="Full name" path={colleagueErrorPath(draft, i, "name")} value={p.name} error={err(colleagueErrorPath(draft, i, "name"))} onChange={(v) => update((d) => ({ ...d, colleagues: d.colleagues.map((x, j) => (j === i ? { ...x, name: v } : x)) }))} />
                               <TextField label="Email" path={colleagueErrorPath(draft, i, "email")} type="email" value={p.email} error={err(colleagueErrorPath(draft, i, "email"))} onChange={(v) => update((d) => ({ ...d, colleagues: d.colleagues.map((x, j) => (j === i ? { ...x, email: v } : x)) }))} />
