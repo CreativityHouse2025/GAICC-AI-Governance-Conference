@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, useTransition, type ReactNode } from "react";
 import { event, tickets, venue } from "@/content/event";
 import { HRD_PROGRAMME, HRD_REGISTERED, HRD_REGISTRATION_FOR, REGISTRATION_TYPES, type RegistrationType } from "@/lib/registration/options";
+import { COUNTRIES, DEFAULT_COUNTRY, OTHER, flag, guessCountry, joinPhone, readTyped, splitPhone, countryByIso } from "@/lib/registration/phone";
 import { formatMoney, tierAt } from "@/lib/registration/pricing";
 import { validateHrd, validatePay, type FieldErrors } from "@/lib/registration/validate";
 import { useNow } from "@/lib/use-now";
@@ -306,7 +307,7 @@ export function RegistrationForm() {
               <div className="reg-fields">
                 <TextField label="Full name" path="payer.name" autoComplete="name" value={draft.payer.name} error={err("payer.name")} hint="As it should appear on the ticket and certificate." onChange={(v) => update((d) => ({ ...d, payer: { ...d.payer, name: v } }))} />
                 <TextField label="Email" path="payer.email" type="email" autoComplete="email" value={draft.payer.email} error={err("payer.email")} hint="The receipt and ticket are sent here." onChange={(v) => update((d) => ({ ...d, payer: { ...d.payer, email: v } }))} />
-                <TextField label="Phone" path="payer.phone" type="tel" autoComplete="tel" value={draft.payer.phone} error={err("payer.phone")} hint="Malaysian numbers can start with 0." onChange={(v) => update((d) => ({ ...d, payer: { ...d.payer, phone: v } }))} />
+                <PhoneField label="Phone" path="payer.phone" value={draft.payer.phone} error={err("payer.phone")} onChange={(v) => update((d) => ({ ...d, payer: { ...d.payer, phone: v } }))} />
                 <TextField label="Job title" path="payer.jobTitle" autoComplete="organization-title" value={draft.payer.jobTitle} error={err("payer.jobTitle")} onChange={(v) => update((d) => ({ ...d, payer: { ...d.payer, jobTitle: v } }))} />
                 <TextField label="Company" path="payer.company" autoComplete="organization" optional={!isCompany} value={draft.payer.company} error={err("payer.company")} wide onChange={(v) => update((d) => ({ ...d, payer: { ...d.payer, company: v } }))} />
               </div>
@@ -380,7 +381,7 @@ export function RegistrationForm() {
               <div className="reg-fields">
                 <TextField label="Full name" path="registrant.name" autoComplete="name" value={draft.me.name} error={err("registrant.name")} onChange={(v) => update((d) => ({ ...d, me: { ...d.me, name: v } }))} />
                 <TextField label="Work email" path="registrant.email" type="email" autoComplete="email" value={draft.me.email} error={err("registrant.email")} hint="We confirm the registration here." onChange={(v) => update((d) => ({ ...d, me: { ...d.me, email: v } }))} />
-                <TextField label="Phone" path="registrant.phone" type="tel" autoComplete="tel" value={draft.me.phone} error={err("registrant.phone")} hint="Malaysian numbers can start with 0." onChange={(v) => update((d) => ({ ...d, me: { ...d.me, phone: v } }))} />
+                <PhoneField label="Phone" path="registrant.phone" value={draft.me.phone} error={err("registrant.phone")} onChange={(v) => update((d) => ({ ...d, me: { ...d.me, phone: v } }))} />
                 <TextField label="Job title" path="registrant.jobTitle" autoComplete="organization-title" value={draft.me.jobTitle} error={err("registrant.jobTitle")} onChange={(v) => update((d) => ({ ...d, me: { ...d.me, jobTitle: v } }))} />
               </div>
             </fieldset>
@@ -398,7 +399,7 @@ export function RegistrationForm() {
                 <div className="reg-fields">
                   <TextField label="Full name" path="hr.name" value={draft.hr.name} error={err("hr.name")} onChange={(v) => update((d) => ({ ...d, hr: { ...d.hr, name: v } }))} />
                   <TextField label="Work email" path="hr.email" type="email" value={draft.hr.email} error={err("hr.email")} onChange={(v) => update((d) => ({ ...d, hr: { ...d.hr, email: v } }))} />
-                  <TextField label="Phone" path="hr.phone" type="tel" value={draft.hr.phone} error={err("hr.phone")} hint="Malaysian numbers can start with 0." onChange={(v) => update((d) => ({ ...d, hr: { ...d.hr, phone: v } }))} />
+                  <PhoneField label="Phone" path="hr.phone" value={draft.hr.phone} error={err("hr.phone")} onChange={(v) => update((d) => ({ ...d, hr: { ...d.hr, phone: v } }))} />
                 </div>
               )}
             </fieldset>
@@ -428,7 +429,7 @@ export function RegistrationForm() {
                             <div className="reg-fields three">
                               <TextField label="Full name" path={colleagueErrorPath(draft, i, "name")} value={p.name} error={err(colleagueErrorPath(draft, i, "name"))} onChange={(v) => update((d) => ({ ...d, colleagues: d.colleagues.map((x, j) => (j === i ? { ...x, name: v } : x)) }))} />
                               <TextField label="Email" path={colleagueErrorPath(draft, i, "email")} type="email" value={p.email} error={err(colleagueErrorPath(draft, i, "email"))} onChange={(v) => update((d) => ({ ...d, colleagues: d.colleagues.map((x, j) => (j === i ? { ...x, email: v } : x)) }))} />
-                              <TextField label="Phone" path={colleagueErrorPath(draft, i, "phone")} type="tel" value={p.phone} error={err(colleagueErrorPath(draft, i, "phone"))} onChange={(v) => update((d) => ({ ...d, colleagues: d.colleagues.map((x, j) => (j === i ? { ...x, phone: v } : x)) }))} />
+                              <PhoneField label="Phone" path={colleagueErrorPath(draft, i, "phone")} value={p.phone} error={err(colleagueErrorPath(draft, i, "phone"))} onChange={(v) => update((d) => ({ ...d, colleagues: d.colleagues.map((x, j) => (j === i ? { ...x, phone: v } : x)) }))} />
                             </div>
                           </li>
                         ))
@@ -570,6 +571,90 @@ function TextField({
           {hint}
         </p>
       ) : null}
+      {error ? (
+        <p className="reg-error" id={`${id}-error`}>
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+const noSubscribe = () => () => {};
+
+/**
+ * Country picker + number box, stored as one string ("+973 3600 1234").
+ * Starts on the visitor's country (from the device time zone), and a pasted
+ * or AutoFilled "+973 …" / "00973 …" moves the picker by itself.
+ */
+function PhoneField({
+  label,
+  path,
+  value,
+  onChange,
+  error,
+}: {
+  label: string;
+  path: string;
+  value: string;
+  onChange: (v: string) => void;
+  error?: string;
+}) {
+  const id = fieldId(path);
+  // Server render and first paint use Malaysia; the browser then reads its time zone.
+  const guessed = useSyncExternalStore(noSubscribe, guessCountry, () => DEFAULT_COUNTRY);
+  const [picked, setPicked] = useState<string | null>(null);
+  const { country, local } = splitPhone(value, picked ?? guessed);
+  const current = countryByIso(country);
+  const describedBy = [`${id}-hint`, error ? `${id}-error` : ""].filter(Boolean).join(" ");
+
+  return (
+    <div className="reg-field">
+      <label className="reg-label" htmlFor={id}>
+        {label}
+      </label>
+      <div className="reg-phone">
+        <span className={`reg-dial${error ? " invalid" : ""}`}>
+          <span aria-hidden="true">{current ? `${flag(current.iso)} +${current.code}` : "+ code"}</span>
+          <select
+            aria-label={`${label}: country code`}
+            value={country}
+            onChange={(e) => {
+              const next = e.target.value;
+              setPicked(next);
+              if (next !== OTHER) onChange(joinPhone(next, local));
+            }}
+          >
+            {COUNTRIES.map((c) => (
+              <option key={c.iso} value={c.iso}>
+                {flag(c.iso)} {c.name} (+{c.code})
+              </option>
+            ))}
+            <option value={OTHER}>Other: type the code in the box</option>
+          </select>
+        </span>
+        <input
+          id={id}
+          data-path={path}
+          className="reg-input"
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          placeholder={country === OTHER ? "+ country code and number" : undefined}
+          value={local}
+          required
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
+          onChange={(e) => {
+            const next = readTyped(e.target.value, country);
+            setPicked(next.country);
+            onChange(joinPhone(next.country, next.local));
+          }}
+        />
+      </div>
+      <p className="reg-hint" id={`${id}-hint`}>
+        {current ? `Pick the country, then the number. A leading 0 is fine.` : "Type the full number with its country code, like +44 20 7946 0958."}
+      </p>
       {error ? (
         <p className="reg-error" id={`${id}-error`}>
           {error}

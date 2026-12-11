@@ -15,6 +15,9 @@ import {
   type HrdRegistrationFor,
   type RegistrationType,
 } from "./options";
+import { normalisePhone } from "./phone";
+
+export { normalisePhone };
 
 export type Person = { name: string; email: string };
 export type PersonWithPhone = Person & { phone: string };
@@ -58,21 +61,6 @@ function oneOf<T extends string>(v: unknown, options: readonly T[]): T | null {
   return options.find((o) => o === v) ?? null;
 }
 
-/**
- * A phone number in international form. Local Malaysian numbers ("012-345 6789")
- * get +60; anything else must already start with a country code.
- */
-export function normalisePhone(raw: string): string | null {
-  const compact = raw.replace(/[\s\-().]/g, "");
-  let digits: string;
-  if (compact.startsWith("+")) digits = compact.slice(1);
-  else if (compact.startsWith("00")) digits = compact.slice(2);
-  else if (compact.startsWith("60")) digits = compact;
-  else if (compact.startsWith("0")) digits = `60${compact.slice(1)}`;
-  else return null;
-  return /^\d{8,15}$/.test(digits) ? `+${digits}` : null;
-}
-
 class Checker {
   errors: FieldErrors = {};
 
@@ -95,7 +83,7 @@ class Checker {
       return "";
     }
     const phone = normalisePhone(value);
-    if (!phone) this.errors[path] = "Enter a valid phone number, like 012-345 6789 or +65 9123 4567.";
+    if (!phone) this.errors[path] = "Check the number and the country code next to it, like +60 12-345 6789.";
     return phone ?? value;
   }
 

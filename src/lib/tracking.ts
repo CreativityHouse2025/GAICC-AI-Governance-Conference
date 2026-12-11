@@ -136,12 +136,10 @@ export function pushAndRedirect(
   navigate: (target: string) => void = (target) => window.location.assign(target),
 ): string {
   let done = false;
-  let timer: ReturnType<typeof setTimeout> | undefined;
-
   const finish = () => {
     if (done) return;
     done = true;
-    if (timer !== undefined) clearTimeout(timer);
+    clearTimeout(timer);
     navigate(url);
   };
 
@@ -149,7 +147,7 @@ export function pushAndRedirect(
     return createEventId();
   }
 
-  timer = setTimeout(finish, timeoutMs);
+  const timer = setTimeout(finish, timeoutMs);
   const id = pushDataLayer(eventName, undefined, customData, userData, {
     eventCallback: finish,
     eventTimeout: timeoutMs,
