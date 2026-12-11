@@ -43,3 +43,7 @@ next-env.d.ts
 
 # browser test output
 /.playwright-mcp/
+
+# This project uses pnpm (pnpm-lock.yaml); npm and yarn lock files would make installs disagree.
+package-lock.json
+yarn.lock
