@@ -24,7 +24,8 @@ fieldset.reg-card { padding-top: 24px; }
 .reg-route-text { color: var(--muted); font-size: 14px; line-height: 20px; }
 
 .reg-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
-.reg-fields.three { grid-template-columns: 1.2fr 1.2fr 1fr; }
+/* Participant rows: name and email, then phone (with its country picker) on the next line. */
+.reg-fields.three { grid-template-columns: 1fr 1fr; }
 .reg-field { display: flex; flex-direction: column; min-width: 0; }
 .reg-field.wide { grid-column: 1 / -1; }
 /* A question or counter that follows other fields gets breathing room. */
@@ -122,3 +123,13 @@ textarea.reg-input { resize: vertical; min-height: 96px; }
 }
 .reg-fine.reg-policies { display: block; margin-top: -6px; }
 .reg-policies a { color: var(--plum); }
+
+/* Phone: country picker + number. The native select is invisible over a short "🇲🇾 +60" label, so the closed picker stays narrow. */
+.reg-phone { display: flex; gap: 8px; }
+.reg-phone .reg-input { flex: 1; min-width: 0; }
+.reg-dial { position: relative; flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 28px 0 12px; border: 1.5px solid #c9d4e1; border-radius: var(--r-sm); background: #fff; color: var(--ink); font: 500 16px/24px var(--f-body); white-space: nowrap; transition: border-color 0.15s, box-shadow 0.15s; }
+.reg-dial::after { content: ""; position: absolute; right: 11px; top: 50%; width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.reg-dial:hover { border-color: #a9b8ca; }
+.reg-dial:focus-within { border-color: var(--plum); box-shadow: 0 0 0 3px rgba(15, 92, 153, 0.18); }
+.reg-dial.invalid { border-color: #c4302b; }
+.reg-dial select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
