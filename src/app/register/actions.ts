@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { event, venue } from "@/content/event";
 import { TAGS, isGhlConfigured, noteFrom, syncToGhl } from "@/lib/ghl";
 import { tierAt } from "@/lib/registration/pricing";
+import { referralRepTag } from "@/lib/registration/options";
 import { hrdRows, newRegistrationId, payMetadata } from "@/lib/registration/records";
 import { validateHrd, validatePay, type FieldErrors } from "@/lib/registration/validate";
 import { BASE_PATH } from "@/lib/base-path";
@@ -126,6 +127,9 @@ export async function submitHrd(input: unknown): Promise<SubmitResult> {
   const r = parsed.data;
   const id = newRegistrationId();
   const rows = hrdRows(id, r, new Date());
+  // The representative's tag goes on the two people sales deal with, not on every participant.
+  const repTag = referralRepTag(r.referral.source);
+  const leadTags = [TAGS.event, TAGS.hrd, ...(repTag ? [repTag] : [])];
   const note = noteFrom(`HRD Corp registration ${id}`, {
     ...rows[0],
     "Participant Full Name": "",
@@ -138,13 +142,13 @@ export async function submitHrd(input: unknown): Promise<SubmitResult> {
     await syncToGhl({
       label: `HRD Corp registration ${id}`,
       contacts: [
-        { name: r.hr.name, email: r.hr.email, phone: r.hr.phone, companyName: r.company.legalName, tags: [TAGS.event, TAGS.hrd], note },
+        { name: r.hr.name, email: r.hr.email, phone: r.hr.phone, companyName: r.company.legalName, tags: leadTags, note },
         {
           name: r.registrant.name,
           email: r.registrant.email,
           phone: r.registrant.phone,
           companyName: r.company.legalName,
-          tags: [TAGS.event, TAGS.hrd],
+          tags: leadTags,
           note,
         },
         ...r.participants.map((p) => ({

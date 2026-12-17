@@ -22,3 +22,26 @@ export const HRD_PROGRAMME = {
   programmeNo: "10001789882",
   provider: "Global Master Training & Consultancy Sdn. Bhd.",
 } as const;
+
+/**
+ * "How did you hear about us?" Asked on both routes so sales can see which
+ * channel, or which GAICC representative, brought each registration.
+ * To add a representative, add their name to REFERRAL_REPS: the form, the
+ * check, the sheet column and the GoHighLevel tag all follow from this list.
+ */
+export const REFERRAL_CHANNELS = ["Google Search", "Facebook / Instagram", "LinkedIn", "Advertisement", "Friend / Colleague"] as const;
+export const REFERRAL_REPS = ["GS Murali", "Risma", "Fazriq"] as const;
+export const REFERRAL_OTHER = "Other";
+export const REFERRAL_SOURCES = [...REFERRAL_CHANNELS, ...REFERRAL_REPS, REFERRAL_OTHER] as const;
+export type ReferralSource = (typeof REFERRAL_SOURCES)[number];
+
+/** What goes into the sheet and the GHL note: the choice, or "Other: <their words>". */
+export function referralLabel(source: string, other: string): string {
+  return source === REFERRAL_OTHER && other ? `${REFERRAL_OTHER}: ${other}` : source;
+}
+
+/** "GS Murali" -> "gaicc-aigc-2027-ref-gs-murali", so each representative can filter their own leads in GHL. Null for non-reps. */
+export function referralRepTag(source: string): string | null {
+  if (!(REFERRAL_REPS as readonly string[]).includes(source)) return null;
+  return `gaicc-aigc-2027-ref-${source.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+}

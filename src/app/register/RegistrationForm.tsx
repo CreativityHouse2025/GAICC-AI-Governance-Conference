@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, useTransition, type ReactNode } from "react";
 import { event, tickets, venue } from "@/content/event";
-import { HRD_PROGRAMME, HRD_REGISTERED, HRD_REGISTRATION_FOR, REGISTRATION_TYPES, type RegistrationType } from "@/lib/registration/options";
+import { HRD_PROGRAMME, HRD_REGISTERED, HRD_REGISTRATION_FOR, REFERRAL_CHANNELS, REFERRAL_OTHER, REFERRAL_REPS, REGISTRATION_TYPES, type RegistrationType } from "@/lib/registration/options";
 import { COUNTRIES, DEFAULT_COUNTRY, OTHER, flag, guessCountry, joinPhone, readTyped, splitPhone, countryByIso } from "@/lib/registration/phone";
 import { formatMoney, tierAt } from "@/lib/registration/pricing";
 import { validateHrd, validatePay, type FieldErrors } from "@/lib/registration/validate";
@@ -37,6 +37,9 @@ type Draft = {
   colleagues: Contact[];
   notes: string;
   hrdConsent: boolean;
+  /** "How did you hear about us?", shared by both routes. */
+  referral: string;
+  referralOther: string;
 };
 
 const emptyContact: Contact = { name: "", email: "", phone: "" };
@@ -57,6 +60,8 @@ const initialDraft: Draft = {
   colleagues: [{ ...emptyContact }],
   notes: "",
   hrdConsent: false,
+  referral: "",
+  referralOther: "",
 };
 
 /* The draft is kept for this tab only (DRAFT_KEY), so details survive a trip to Stripe and back. It never holds payment data. */
@@ -89,6 +94,8 @@ function payPayload(d: Draft) {
     registrationType: d.registrationType,
     payer: d.payer,
     attendees: seats.map((a, i) => (i === 0 && d.payerAttending ? { name: d.payer.name, email: d.payer.email } : a)),
+    referral: d.referral,
+    referralOther: d.referralOther,
     consent: d.payConsent,
   };
 }
@@ -107,6 +114,8 @@ function hrdPayload(d: Draft) {
     registrationFor: d.registrationFor,
     participants: [...(meAttends(d) ? [meContact(d)] : []), ...(colleaguesAttend(d) ? d.colleagues : [])],
     notes: d.notes,
+    referral: d.referral,
+    referralOther: d.referralOther,
     consent: d.hrdConsent,
   };
 }
@@ -346,6 +355,7 @@ export function RegistrationForm() {
             </fieldset>
 
             <div className="reg-card reg-submit">
+              <ReferralField draft={draft} err={err} update={update} />
               <Consent checked={draft.payConsent} error={err("consent")} onChange={(v) => update((d) => ({ ...d, payConsent: v }))}>
                 I confirm these details are correct and agree that they are shared with {event.organiser}, the organiser, to issue the
                 tickets.
@@ -440,6 +450,7 @@ export function RegistrationForm() {
             </fieldset>
 
             <div className="reg-card reg-submit">
+              <ReferralField draft={draft} err={err} update={update} />
               <label className="reg-label" htmlFor="f-notes">
                 Anything we should know? <span className="reg-optional">Optional</span>
               </label>
@@ -707,6 +718,60 @@ function Segmented({
         <p className="reg-error" id={`${id}-error`}>
           {error}
         </p>
+      ) : null}
+    </div>
+  );
+}
+
+/** "How did you hear about us?" A native select, so it works with every phone's own picker and screen reader. */
+function ReferralField({ draft, err, update }: { draft: Draft; err: (path: string) => string | undefined; update: (fn: (d: Draft) => Draft) => void }) {
+  const error = err("referral");
+  const otherError = err("referralOther");
+  return (
+    <div className="reg-field wide reg-referral">
+      <label className="reg-label" htmlFor="f-referral">
+        How did you hear about us?
+      </label>
+      <select
+        id="f-referral"
+        data-path="referral"
+        className="reg-input reg-select"
+        value={draft.referral}
+        required
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? "f-referral-error" : undefined}
+        onChange={(e) => update((d) => ({ ...d, referral: e.target.value }))}
+      >
+        <option value="" disabled>
+          Please select one option
+        </option>
+        {REFERRAL_CHANNELS.map((o) => (
+          <option key={o} value={o}>
+            {o}
+          </option>
+        ))}
+        <optgroup label="Referred by a GAICC representative">
+          {REFERRAL_REPS.map((o) => (
+            <option key={o} value={o}>
+              {o}
+            </option>
+          ))}
+        </optgroup>
+        <option value={REFERRAL_OTHER}>{REFERRAL_OTHER}</option>
+      </select>
+      {error ? (
+        <p className="reg-error" id="f-referral-error">
+          {error}
+        </p>
+      ) : null}
+      {draft.referral === REFERRAL_OTHER ? (
+        <TextField
+          label="Please specify"
+          path="referralOther"
+          value={draft.referralOther}
+          error={otherError}
+          onChange={(v) => update((d) => ({ ...d, referralOther: v }))}
+        />
       ) : null}
     </div>
   );
