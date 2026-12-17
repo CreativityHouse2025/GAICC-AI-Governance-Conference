@@ -29,6 +29,7 @@ export default function PrivacyPage() {
       <ul>
         <li>Your name, email, phone number, job title and, for company bookings, your company name.</li>
         <li>The name and email of each attendee you register.</li>
+        <li>How you heard about the conference, including the GAICC representative who referred you, if any.</li>
         <li>
           Payment details from Stripe: the amount, the payment method type (for example &ldquo;Card (Visa)&rdquo; or the FPX
           bank), the transaction ID and the receipt link. Card numbers and security codes go straight to Stripe; we never see
@@ -40,6 +41,7 @@ export default function PrivacyPage() {
         <li>Your company&rsquo;s legal name, registration number and whether it is an HRD Corp registered employer.</li>
         <li>The HR contact&rsquo;s name, email and phone number.</li>
         <li>Each participant&rsquo;s name, email and phone number, and any notes you add.</li>
+        <li>How you heard about the conference, including the GAICC representative who referred you, if any.</li>
       </ul>
       <h3>Automatically</h3>
       <ul>
@@ -57,6 +59,7 @@ export default function PrivacyPage() {
       <ul>
         <li>To register you, take the payment and send your receipt.</li>
         <li>So that {event.organiser} can issue tickets, confirm seats and contact attendees about the event.</li>
+        <li>To see which channels and representatives bring in registrations.</li>
         <li>For HRD Corp registrations, to prepare the training grant claim with your employer and the training provider.</li>
         <li>To handle refunds, questions and our accounting and legal obligations.</li>
       </ul>

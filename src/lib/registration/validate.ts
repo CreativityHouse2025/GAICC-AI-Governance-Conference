@@ -10,8 +10,11 @@ import { tickets } from "@/content/event";
 import {
   HRD_REGISTERED,
   HRD_REGISTRATION_FOR,
+  REFERRAL_OTHER,
+  REFERRAL_SOURCES,
   REGISTRATION_TYPES,
   type HrdRegistered,
+  type ReferralSource,
   type HrdRegistrationFor,
   type RegistrationType,
 } from "./options";
@@ -22,12 +25,16 @@ export { normalisePhone };
 export type Person = { name: string; email: string };
 export type PersonWithPhone = Person & { phone: string };
 
+/** "How did you hear about us?": `other` is only kept when the source is "Other". */
+export type Referral = { source: ReferralSource; other: string };
+
 export type PayRegistration = {
   route: "pay";
   registrationType: RegistrationType;
   payer: PersonWithPhone & { jobTitle: string; company: string };
   /** One entry per seat. */
   attendees: Person[];
+  referral: Referral;
 };
 
 export type HrdRegistration = {
@@ -40,6 +47,7 @@ export type HrdRegistration = {
   registrationFor: HrdRegistrationFor;
   participants: PersonWithPhone[];
   notes: string;
+  referral: Referral;
 };
 
 export type Registration = PayRegistration | HrdRegistration;
@@ -100,6 +108,13 @@ class Checker {
     return list.slice(0, max);
   }
 
+  referral(rawSource: unknown, rawOther: unknown): Referral {
+    const source = this.choice("referral", rawSource, REFERRAL_SOURCES, "Tell us how you heard about the conference.");
+    const other = source === REFERRAL_OTHER ? text(rawOther) : "";
+    if (source === REFERRAL_OTHER && !other) this.errors.referralOther = "Tell us where you heard about it.";
+    return { source, other };
+  }
+
   consent(raw: unknown, message: string) {
     if (raw !== true) this.errors.consent = message;
   }
@@ -127,6 +142,7 @@ export function validatePay(input: unknown): ValidationResult<PayRegistration> {
       company: text(payer.company, 160),
     },
     attendees: [],
+    referral: c.referral(v.referral, v.referralOther),
   };
   if (isCompany) c.required("payer.company", data.payer.company, "the company name");
 
@@ -174,6 +190,7 @@ export function validateHrd(input: unknown): ValidationResult<HrdRegistration> {
     registrationFor: c.choice("registrationFor", v.registrationFor, HRD_REGISTRATION_FOR, "Choose who is attending."),
     participants: [],
     notes: typeof v.notes === "string" ? v.notes.trim().slice(0, 1000) : "",
+    referral: c.referral(v.referral, v.referralOther),
   };
 
   data.participants = c.list("participants", v.participants, tickets.maxHrdParticipants, "participant").map((raw, i) => {

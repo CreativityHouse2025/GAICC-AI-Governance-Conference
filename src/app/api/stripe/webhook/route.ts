@@ -1,5 +1,6 @@
 import type Stripe from "stripe";
 import { TAGS, noteFrom, syncToGhl } from "@/lib/ghl";
+import { referralLabel, referralRepTag } from "@/lib/registration/options";
 import { attendeesFromMetadata, sheetDate, type StripeSheetRow } from "@/lib/registration/records";
 import { getStripe } from "@/lib/stripe";
 
@@ -94,7 +95,10 @@ async function onPaid(stripe: Stripe, s: Stripe.Checkout.Session) {
     "Payment Receipt URL": charge?.receipt_url ?? "",
     "Ticket/Confirmation Status": "Not Issued",
     "Internal Notes": "",
+    // Empty for checkouts started before the question was added.
+    "Referral Source": referralLabel(meta.referral_source ?? "", meta.referral_other ?? ""),
   };
+  const repTag = referralRepTag(meta.referral_source ?? "");
 
   await syncToGhl({
     label: `payment ${meta.registration_id}`,
@@ -104,7 +108,7 @@ async function onPaid(stripe: Stripe, s: Stripe.Checkout.Session) {
         email: meta.payer_email,
         phone: meta.payer_phone,
         companyName: meta.company || undefined,
-        tags: [TAGS.event, TAGS.paid],
+        tags: [TAGS.event, TAGS.paid, ...(repTag ? [repTag] : [])],
         note: noteFrom(`Paid registration ${meta.registration_id}`, row),
       },
       ...attendees

@@ -133,3 +133,11 @@ textarea.reg-input { resize: vertical; min-height: 96px; }
 .reg-dial:focus-within { border-color: var(--plum); box-shadow: 0 0 0 3px rgba(15, 92, 153, 0.18); }
 .reg-dial.invalid { border-color: #c4302b; }
 .reg-dial select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+
+/* "How did you hear about us?": native select with the form's own chevron. */
+.reg-referral { margin-bottom: 4px; }
+.reg-referral .reg-field { margin-top: 12px; }
+.reg-submit .reg-referral .reg-label { margin-bottom: 6px; }
+select.reg-select { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235b6b80' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 12px 8px; }
+select.reg-select:invalid { color: var(--muted); }
+select.reg-select option, select.reg-select optgroup { color: var(--ink); }

@@ -1,6 +1,6 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { HRD_PROGRAMME } from "./options";
+import { HRD_PROGRAMME, referralLabel } from "./options";
 import type { HrdRegistration, PayRegistration } from "./validate";
 
 /** No 0/O or 1/I/L, so an ID read out over the phone is unambiguous. */
@@ -55,6 +55,8 @@ export type StripeSheetRow = {
   "Payment Receipt URL": string;
   "Ticket/Confirmation Status": "Not Issued";
   "Internal Notes": string;
+  /** Not a column in the sheet yet: "How did you hear about us?", e.g. "GS Murali" or "Other: Event booth". */
+  "Referral Source": string;
 };
 
 /** One row of the "HRD Corp Registration" tab. The sheet has one row per participant. */
@@ -82,6 +84,8 @@ export type HrdSheetRow = {
   "Submitted By Email": string;
   "Submitted By Phone": string;
   "Submitted By Job Title": string;
+  /** Not a column in the sheet yet: "How did you hear about us?", e.g. "GS Murali" or "Other: Event booth". */
+  "Referral Source": string;
 };
 
 export function hrdRows(id: string, r: HrdRegistration, submittedAt: Date): HrdSheetRow[] {
@@ -108,13 +112,14 @@ export function hrdRows(id: string, r: HrdRegistration, submittedAt: Date): HrdS
     "Submitted By Email": r.registrant.email,
     "Submitted By Phone": r.registrant.phone,
     "Submitted By Job Title": r.registrant.jobTitle,
+    "Referral Source": referralLabel(r.referral.source, r.referral.other),
   }));
 }
 
 /**
  * The booking travels to Stripe as Checkout metadata and comes back on the
  * webhook, so nothing needs storing on our side. Stripe allows 50 keys of up to
- * 500 characters; a 10-seat booking uses 17.
+ * 500 characters; a 10-seat booking uses 21 (23 once the webhook adds its stamps).
  */
 export function payMetadata(id: string, r: PayRegistration, tier: string): Record<string, string> {
   const meta: Record<string, string> = {
@@ -127,6 +132,8 @@ export function payMetadata(id: string, r: PayRegistration, tier: string): Recor
     company: r.payer.company,
     seats: String(r.attendees.length),
     price_tier: tier,
+    referral_source: r.referral.source,
+    referral_other: r.referral.other,
   };
   r.attendees.forEach((a, i) => {
     meta[`attendee_${i + 1}`] = `${a.name} <${a.email}>`.slice(0, 500);
