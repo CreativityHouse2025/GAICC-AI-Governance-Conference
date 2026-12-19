@@ -18,9 +18,11 @@ export type HrdRegistrationFor = (typeof HRD_REGISTRATION_FOR)[number];
 
 /** HRD Corp tab, columns L to N: the same for every row. */
 export const HRD_PROGRAMME = {
-  title: "GAICC AI Governance Conference",
+  /** Exactly as listed with HRD Corp, so HR teams can find it in e-TRiS. */
+  title: "GAICC AI Governance Conference January 2027 (Malaysia)",
   programmeNo: "10001789882",
   provider: "Global Master Training & Consultancy Sdn. Bhd.",
+  infoUrl: "https://hrdcorp.gov.my/",
 } as const;
 
 /**

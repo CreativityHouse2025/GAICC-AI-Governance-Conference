@@ -292,6 +292,24 @@ export function RegistrationForm() {
           </div>
         </fieldset>
 
+        {draft.route === "hrd" && (
+          <aside className="reg-hrd-box" aria-label="HRD Corp programme details">
+            <p className="reg-hrd-title">HRD Corp claimable</p>
+            <dl>
+              <dt>Course title</dt>
+              <dd>{HRD_PROGRAMME.title}</dd>
+              <dt>Training Programme No.</dt>
+              <dd>{HRD_PROGRAMME.programmeNo}</dd>
+              <dt>Through</dt>
+              <dd>{HRD_PROGRAMME.provider}</dd>
+            </dl>
+            <p className="reg-hrd-text">
+              Give these details to your HR team. Your employer applies for the grant in e-TRiS.{" "}
+              <a href={HRD_PROGRAMME.infoUrl} target="_blank" rel="noopener noreferrer">Learn more at HRD Corp</a>
+            </p>
+          </aside>
+        )}
+
         {draft.route === "pay" ? (
           <>
             <fieldset className="reg-card">
@@ -464,7 +482,7 @@ export function RegistrationForm() {
                 {busy ? "Sending…" : "Submit HRD Corp registration"}
               </button>
               <p className="reg-fine">
-                Seats are confirmed once the claim is approved. HRD Corp programme no. {HRD_PROGRAMME.programmeNo}.
+                Seats are confirmed once the claim is approved.
               </p>
               <PolicyLinks />
 
