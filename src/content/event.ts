@@ -181,7 +181,7 @@ export const audience = [
 
 /** About Creativity House. Leave empty to show the yellow placeholder note. */
 export const ABOUT_TEXT =
-  "Creativity House is an accredited corporate training provider specializing in project management, turning PMBOK® methods into practical, interactive learning that drives career growth and business performance. As an official PMI® Authorized Training Partner (ATP), we deliver PMI-approved PMP® exam preparation led by PMI-authorized instructors.";
+  "Creativity House helps professionals and organisations lead projects and govern AI with confidence. As a PMI® Authorized Training Partner and a GAICC Authorized Training Partner, we bring together project management discipline and responsible AI practice. Our interactive programmes, from PMP® exam preparation to AI governance, turn global standards into skills teams can apply at work.";
 
 /** Set href to a real URL to show a link; links with an empty href are hidden. */
 export const footerLinks = [
